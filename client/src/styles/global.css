@@ -229,6 +229,9 @@ html:has(.nav-drawer[open]) { overflow: hidden; }
 .client-quote { padding: .25rem 0 .25rem 1.15rem; margin-top: 2rem; border-left: 3px solid var(--orange); }
 .client-quote blockquote { font: 690 clamp(1.2rem, 2.4vw, 1.65rem)/1.35 var(--font-body); }
 .client-quote figcaption { margin-top: .72rem; color: var(--muted); font-size: .92rem; }
+.proof-strip { padding-block: clamp(1.1rem, 3vw, 2rem); background: var(--quiet-paper); }
+.proof-strip .client-quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; margin: 0; }
+.proof-strip .client-quote figcaption { margin: 0; }
 .project-results { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .project-results dt { font-weight: 720; }
 .media-section { background: var(--quiet-paper); }

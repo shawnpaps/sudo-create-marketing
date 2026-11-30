@@ -1,32 +1,25 @@
 ---
 import { getCollection } from "astro:content";
 
-const reviews = (await getCollection("testimonials"))
-    .filter(({ data }) => data.featured)
-    .sort((a, b) => a.data.sortOrder - b.data.sortOrder || a.id.localeCompare(b.id))
-    .map((review) => ({
-      ...review,
-      quote: review.body?.trim(),
-      excerpt: review.body?.trim().match(/^.*?[.!?](?:\s|$)/)?.[0].trim(),
-    }));
+const reviews = (await getCollection("testimonials", ({ data }) => data.featured))
+  .sort((a, b) => a.data.sortOrder - b.data.sortOrder || a.id.localeCompare(b.id))
+  .map(({ id, data, body }) => {
+    const quote = body?.trim() ?? "";
+    const excerpt = quote.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() ?? quote;
+    return { id, data, quote, excerpt };
+  })
+  .filter(({ quote }) => quote.length > 0);
 ---
 {reviews.length > 0 && (
   <section class="section references" aria-labelledby="references-heading">
     <div class="shell">
-      <div class="split-heading">
-        <div>
-          <h2 class="display" id="references-heading">Good people. Good work.</h2>
-          <p>A few notes from folks we’ve had the pleasure of working with.</p>
-        </div>
-      </div>
-      <div class="reference-file">
-          {reviews.map(({ data, quote, excerpt }, index) => (
-          <article class="reference-slip" aria-labelledby={`reviewer-${index}`}>
-            <div class="reference-binding" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 class="display section-title" id="references-heading">What clients say</h2>
+      <div class="reference-list">
+        {reviews.map(({ id, data, quote, excerpt }) => (
+          <article class="reference-row" aria-labelledby={`reviewer-${id}`}>
             <div class="reference-person">
-              <h3 id={`reviewer-${index}`}>{data.displayName}</h3>
-              {data.role && <p class="reference-role">{data.role}</p>}
-              {data.company && <p class="reference-company">{data.company}</p>}
+              <h3 id={`reviewer-${id}`}>{data.displayName}</h3>
+              {(data.role || data.company) && <p class="reference-company">{[data.role, data.company].filter(Boolean).join(", ")}</p>}
               <div class="reference-rating">
                 <span aria-hidden="true">{"★".repeat(data.rating)}{"☆".repeat(5 - data.rating)}</span>
                 <span class="sr-only">{data.rating} out of 5 stars</span>
@@ -35,15 +28,17 @@ const reviews = (await getCollection("testimonials"))
             </div>
             <div class="reference-words">
               <blockquote class="reference-desktop"><p>{quote}</p></blockquote>
-              <div class="reference-mobile">
-                <details>
-                  <summary>
-                    <span class="reference-excerpt">“{excerpt}”</span>
-                    <span class="reference-read"><span class="when-closed">Read full review</span><span class="when-open">Close full review</span><span class="sr-only"> by {data.displayName}</span></span>
-                  </summary>
-                  <blockquote><p>{quote}</p></blockquote>
-                </details>
-              </div>
+              <details class="reference-mobile">
+                <summary>
+                  <span class="reference-excerpt">“{excerpt}”</span>
+                  <span class="reference-read">
+                    <span class="when-closed">Read full review</span>
+                    <span class="when-open">Close full review</span>
+                    <span class="sr-only"> by {data.displayName}</span>
+                  </span>
+                </summary>
+                <blockquote><p>{quote}</p></blockquote>
+              </details>
             </div>
           </article>
         ))}
@@ -53,39 +48,32 @@ const reviews = (await getCollection("testimonials"))
 )}
 
 <style>
-  .reference-slip:last-child { border-bottom:0; }
-  .references .split-heading p { margin-top:1.25rem; }
-  .reference-file { border:2px solid var(--text-primary); background:var(--color-concrete); box-shadow:var(--hard-shadow); }
-  .reference-slip { display:grid; grid-template-columns:36px minmax(180px,.7fr) minmax(0,1.8fr); background:var(--surface); border-bottom:2px solid var(--text-primary); }
-  .reference-binding { display:flex; flex-direction:column; align-items:center; justify-content:space-around; border-right:1px dashed var(--border); padding-block:1rem; }
-  .reference-binding i { width:10px; height:10px; background:var(--color-concrete); border:1px solid var(--text-primary); border-radius:50%; }
-  .reference-person { padding:2rem clamp(1rem,3vw,2.5rem); }
-  .reference-person h3 { margin:1.1rem 0 .65rem; font:800 clamp(1.8rem,3vw,2.5rem)/1 var(--font-display); letter-spacing:-.04em; }
-  .reference-role { margin:0; font-size:.85rem; }
-  .reference-company { margin:.15rem 0 0; font-weight:750; line-height:1.35; }
-  .reference-rating { margin-top:1.2rem; color:var(--accent-text); letter-spacing:.15em; font-size:1.1rem; }
-  .reference-source { display:block; margin-top:.35rem; }
-  .reference-words { padding:2rem clamp(1.25rem,3vw,2.5rem); border-left:1px solid var(--border); }
-  blockquote { margin:0; font-size:clamp(1.05rem,1.5vw,1.2rem); line-height:1.7; }
-  blockquote p { margin:0; }
-  .reference-mobile { display:none; }
-  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-  @media(max-width:700px) {
-    .reference-slip { grid-template-columns:24px minmax(0,1fr); }
-    .reference-binding { grid-row:span 2; }
-    .reference-person { padding:1.4rem 1.25rem 1rem; }
-    .reference-person h3 { margin:.7rem 0; }
-    .reference-rating { margin-top:.8rem; }
-    .reference-words { grid-column:2; padding:0 1.25rem 1.5rem; border-left:0; }
-    .reference-desktop { display:none; }
-    .reference-mobile { display:block; }
-    summary { cursor:pointer; list-style:none; }
-    summary::-webkit-details-marker { display:none; }
-    summary:focus-visible { outline-offset:5px; }
-    .reference-excerpt { display:block; font-size:1.15rem; line-height:1.6; }
-    .reference-read { display:inline-block; padding:.75rem 0; font-weight:750; text-decoration:underline; text-underline-offset:4px; }
-    .when-open,details[open] .when-closed,details[open] .reference-excerpt { display:none; }
-    details[open] .when-open { display:inline; }
-    details[open] blockquote { padding-top:.5rem; }
+  .references { background: var(--quiet-paper); }
+  .reference-list { border-top: 1px solid var(--line); }
+  .reference-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.65fr);
+    gap: 1rem clamp(1.5rem, 5vw, 5rem);
+    padding-block: clamp(1.35rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .reference-person h3 { font: 800 clamp(1.8rem, 3vw, 2.65rem)/1 var(--font-display); }
+  .reference-company { margin-top: .35rem; }
+  .reference-rating { margin-top: .6rem; letter-spacing: .1em; }
+  .reference-source { display: block; color: var(--muted); font-size: .9rem; }
+  .reference-words { max-width: 70ch; }
+  blockquote { white-space: pre-line; }
+  .reference-mobile { display: none; }
+
+  @media (max-width: 700px) {
+    .reference-row { grid-template-columns: minmax(0, 1fr); }
+    .reference-desktop { display: none; }
+    .reference-mobile { display: block; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .reference-excerpt { display: block; }
+    .reference-read { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 750; text-decoration: underline; text-underline-offset: .25em; }
+    .when-open, details[open] .when-closed, details[open] .reference-excerpt { display: none; }
+    details[open] .when-open { display: inline; }
   }
 </style>

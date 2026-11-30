@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ClientQuote from "../components/ClientQuote.astro";
+import CustomerReferences from "../components/CustomerReferences.astro";
 import DiscoveryCall from "../components/DiscoveryCall.astro";
 import FounderPortrait from "../components/FounderPortrait.astro";
 import InquirySection from "../components/InquirySection.astro";
@@ -52,6 +54,9 @@ const featured = (await getPortfolioProjects())
             </figcaption>
         </figure>
     </section>
+    <div class="proof-strip">
+        <div class="shell"><ClientQuote id="kristen-m" /></div>
+    </div>
     <section class="section home-work" aria-labelledby="selected-work">
         <div class="shell">
             <div class="section-heading">
@@ -83,6 +88,7 @@ const featured = (await getPortfolioProjects())
             </div>
         </div>
     </section>
+    <CustomerReferences />
     <InquirySection
         heading="Tell me what you’re working on."
         placement="home-final"
