@@ -7,6 +7,13 @@ featured: false
 order: 5
 service: websites
 inquiryType: website-redesign
+services: [Website redesign, Website development, Client handoff]
+seo:
+  title: Keystone Yoga — Brandon Website Redesign | Sudo Create
+  description: A website redesign for Keystone Yoga in Brandon, Florida. Shawn created clear paths to classes, events, and booking, with a walkthrough for the studio owner.
+outcome:
+  - The redesigned website gives new students a place to explore classes and returning students a direct path to the schedule, events, and booking.
+  - Kristen received a walkthrough of the new features so she could use them after handoff.
 testimonial: kristen-m
 cover: /project-covers/keystone-yoga.svg
 coverAlt: An illustrated Keystone Yoga studio pass with a rolled mat and a sun

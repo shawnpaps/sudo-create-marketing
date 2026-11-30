@@ -58,6 +58,8 @@ A network has to make sense to people who come to it for different reasons. We u
 
 ## Behind the build.
 
+Tourpass is a Sudo Create studio product. Shawn’s role spans product strategy, UX and UI design, full-stack development, and application architecture, shaped by firsthand music-industry experience.
+
 Tourpass is a full-stack web application built with React, Vite, and Convex. The application brings together authentication, structured professional profiles, and search. The separate public site explains the product and gives people a way into the beta.
 
 ## What we built.

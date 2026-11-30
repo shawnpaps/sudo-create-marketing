@@ -25,6 +25,23 @@ Run these from `client/`:
 | `npm run dev` | Start the local development server |
 | `npm run build` | Build the production site to `dist/` |
 | `npm run preview` | Preview the production build |
+| `npm run check` | Astro and TypeScript diagnostics |
+| `npm test` | Redirect configuration checks and production-build browser regressions |
+
+Install Chromium once for browser tests, inside the ignored dependency cache:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=node_modules/.cache/ms-playwright npx playwright install chromium
+```
+
+`npm test` builds an isolated `.seo-test-dist/` with a dummy FormSubmit destination
+and GA4 fixture ID, then serves it on port 4322. External browser requests are
+blocked or mocked; no real inquiry is submitted. The normal `dist/` build stays
+separate. There is no standalone lint script; use `npm run check` and
+`git diff --check` for the current static and whitespace checks.
+
+See the [SEO implementation and launch handoff](../docs/seo-tampa-search-visibility.md)
+for route changes, business information decisions, and deployment checks.
 
 ## Add a project
 

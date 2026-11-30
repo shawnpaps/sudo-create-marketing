@@ -64,9 +64,11 @@ The design puts the company’s people and neighborhood identity front and cente
 
 County and city pages give homeowners a way to find information specific to where they live. They also give the business a consistent place to add local details and connect them to relevant services. That structure makes the site easier to navigate and gives the team a foundation for local search and future content.
 
-The current public sitemap lists nine service pages, nine county pages, and eighteen city pages.
+The project’s sitemap review documented nine service pages, nine county pages, and eighteen city pages. These describe delivered content structure, rather than traffic or lead results.
 
 ## Behind the build.
+
+Shawn led the website strategy, design, development, and CMS work for this Florida home-services business. The work brought service discovery, local content, and booking entry points into one custom site.
 
 Astro powers the public site. Payload CMS gives the team a structured way to manage services, locations, reviews, and other marketing content. Reusable layouts keep related pages consistent and let the team publish updates without rebuilding pages by hand. Neon provides the database infrastructure, and Vercel supports hosting and deployment.
 

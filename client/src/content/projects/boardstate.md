@@ -68,6 +68,8 @@ Support the game happening around the table. Give players a reason to put the de
 
 ## What we built.
 
+Boardstate is a browser-based Sudo Create studio product. Shawn handled product strategy, UX and UI design, application development, and interaction design for the tabletop setting.
+
 - A digital companion for Commander gameplay.
 - Code-based game entry and controls for setting up the table.
 - Dedicated entry points for running or joining a draft.
