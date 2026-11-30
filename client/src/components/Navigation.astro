@@ -3,9 +3,9 @@ import DiscoveryCall from "./DiscoveryCall.astro";
 
 const page = Astro.url.pathname.replace(/\/$/, "");
 const navItems = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
+  { label: "Work", href: "/work/" },
+  { label: "Services", href: "/services/" },
+  { label: "About", href: "/about/" },
 ];
 ---
 <header class="site-header">
@@ -15,7 +15,7 @@ const navItems = [
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       {navItems.map(({ label, href }) => (
-        <a href={href} aria-current={page === href ? "page" : page.startsWith(`${href}/`) ? "location" : undefined}>{label}</a>
+        <a href={href} aria-current={`${page}/` === href ? "page" : `${page}/`.startsWith(href) ? "location" : undefined}>{label}</a>
       ))}
     </nav>
     <DiscoveryCall placement="navigation" />

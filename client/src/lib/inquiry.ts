@@ -10,6 +10,9 @@ export function initializeInquiry() {
   const error = form?.querySelector<HTMLElement>("[data-form-error]");
   const status = form?.querySelector<HTMLElement>("[data-form-status]");
   if (!form || !success || !heading || !projectType || !button || !error || !status) return;
+  // Safe if a page integration initializes the module more than once.
+  if (form.dataset.inquiryInitialized) return;
+  form.dataset.inquiryInitialized = "true";
 
   const query = new URLSearchParams(location.search);
   const selectedType = projectTypes.find(({ value }) => value === query.get("project_type"));

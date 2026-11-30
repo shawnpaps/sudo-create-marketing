@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DiscoveryCall from "./DiscoveryCall.astro";
+import FrequentlyAsked from "./FrequentlyAsked.astro";
+import InquirySection from "./InquirySection.astro";
+import type { Offer } from "../lib/offers";
+import { businessId, canonicalUrl, serviceAreas } from "../lib/site";
+
+interface Props { offer: Offer }
+const { offer } = Astro.props;
+const path = `/services/${offer.slug}/`;
+const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }, { name: offer.name, path }];
+const serviceSchema = {
+  "@type": "Service",
+  "@id": `${canonicalUrl(path)}#service`,
+  name: offer.name,
+  serviceType: offer.name,
+  description: offer.description,
+  url: canonicalUrl(path),
+  provider: { "@id": businessId },
+  areaServed: serviceAreas,
+};
+---
+<BaseLayout title={offer.title} description={offer.description} breadcrumbs={breadcrumbs} structuredData={[serviceSchema]}>
+  <header class="page-hero">
+    <div class="shell">
+      <h1 class="display">{offer.heading}</h1>
+      <p>{offer.opening}</p>
+      <DiscoveryCall placement="offer-hero" service={offer.service} />
+    </div>
+  </header>
+  <section class="section" data-service-view={offer.service}>
+    <div class="shell content-grid">
+      <div>
+        <h2 class="display">A good fit for the work ahead.</h2>
+        <p>{offer.audience}</p>
+      </div>
+      <div>
+        <h2>What we can build together.</h2>
+        <ul class="list-plain" role="list">{offer.deliverables.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="shell">
+      <h2 class="display section-title">See the work behind the offer.</h2>
+      <div class="content-grid">
+        {offer.examples.map((example) => <article>
+          <h3><a class="text-link" href={`/work/${example.id}/`}>{example.name}</a></h3>
+          <p class="service-name">{example.classification}</p>
+          <p>{example.copy}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell content-grid">
+      <h2 class="display">Work directly with the person building it.</h2>
+      <div><p>{offer.process}</p><p><a class="text-link" href="/about/">Meet Shawn</a> or <a class="text-link" href="/services/#maintenance">discuss hosting and ongoing support</a>.</p></div>
+    </div>
+  </section>
+  <FrequentlyAsked heading="Before we start." questions={offer.questions} />
+  <InquirySection heading="Tell me what you need to make possible." placement="offer-final" service={offer.service}>
+    <p>Bring your current site, product idea, or the workflow that’s getting in the way. We’ll talk through the priorities and a sensible next step.</p>
+  </InquirySection>
+  <nav class="shell inline-actions" aria-label="Breadcrumb">
+    {breadcrumbs.map((item, index) => <>
+      {index > 0 && <span aria-hidden="true">/</span>}
+      <a class="text-link" href={item.path} aria-current={index === breadcrumbs.length - 1 ? "page" : undefined}>{item.name}</a>
+    </>)}
+  </nav>
+</BaseLayout>
