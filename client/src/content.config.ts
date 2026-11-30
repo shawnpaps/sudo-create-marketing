@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { getProjectType, projectTypeValues } from "./lib/conversion";
 
 const image = z.object({
@@ -9,6 +9,14 @@ const image = z.object({
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   alt: z.string(),
+});
+
+const videoSlot = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: z.string(),
+  ratio: z.tuple([z.number().int().positive(), z.number().int().positive()]).default([16, 9]),
+  poster: image.optional(),
+  playbackId: z.string().regex(/^[A-Za-z0-9]+$/).optional(),
 });
 
 const projects = defineCollection({
@@ -34,12 +42,7 @@ const projects = defineCollection({
     })).optional(),
     related: z.array(z.string()).default([]),
     gallery: z.array(image.extend({ caption: z.string().optional() })).default([]),
-    videoSlots: z.array(z.object({
-      id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-      title: z.string(),
-      ratio: z.tuple([z.number().int().positive(), z.number().int().positive()]).default([16, 9]),
-      poster: image.optional(),
-    })).default([]),
+    videoSlots: z.array(videoSlot).default([]),
     inquiryType: z.enum(projectTypeValues).transform(getProjectType).optional(),
     testimonial: z.string().optional(),
     quote: z.object({ text: z.string(), attribution: z.string() }).optional(),
@@ -60,6 +63,13 @@ const projects = defineCollection({
   }),
 });
 
+const videos = defineCollection({
+  loader: file("./src/content/videos.json"),
+  schema: videoSlot.required({ playbackId: true }).extend({
+    order: z.number().int().nonnegative(),
+  }),
+});
+
 const testimonials = defineCollection({
   loader: glob({ base: "./src/content/testimonials", pattern: "**/*.md" }),
   schema: z.object({
@@ -73,4 +83,4 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { projects, testimonials };
+export const collections = { projects, testimonials, videos };

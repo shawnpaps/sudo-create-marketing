@@ -5,7 +5,7 @@ import InquirySection from "../../components/InquirySection.astro";
 import ProjectGrid from "../../components/ProjectGrid.astro";
 import ProjectImage from "../../components/ProjectImage.astro";
 import ResponsiveStill from "../../components/ResponsiveStill.astro";
-import VideoPlaceholder from "../../components/VideoPlaceholder.astro";
+import ProjectVideo from "../../components/ProjectVideo.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPortfolioProjects } from "../../lib/portfolio";
 import { services } from "../../lib/services";
@@ -104,7 +104,7 @@ const service = services.find(({ id }) => id === data.service);
       <div class="shell">
         <h2 class="display section-title" id="project-video">Project videos</h2>
         <div class:list={["media-grid", data.videoSlots.length === 1 && "media-grid-single"]}>
-          {data.videoSlots.map((slot) => <VideoPlaceholder {...slot} />)}
+          {data.videoSlots.map((slot) => <ProjectVideo {...slot} />)}
         </div>
       </div>
     </section>

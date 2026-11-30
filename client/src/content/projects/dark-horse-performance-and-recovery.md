@@ -17,6 +17,7 @@ videoSlots:
   - id: floridas-strongest-2026
     title: Florida’s Strongest 2026 event video
     ratio: [16, 9]
+    playbackId: xu8JfwYg23p9Z61C02Ps2FoYQtRSymtvwL1BsUpbmsFE
 ---
 
 Dark Horse Performance and Recovery wanted an online home for its Kansas City massage studio. I built the website in Webflow to give the studio a place to introduce the business online.

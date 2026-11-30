@@ -17,9 +17,11 @@ videoSlots:
   - id: layton-recap-1
     title: Yaleo live in Layton, recap 1
     ratio: [16, 9]
+    playbackId: SQMVWQ36VvCsRpmf13WcbApMCuP3vb01JTiRUNGa5Krw
   - id: layton-recap-2
     title: Yaleo live in Layton, recap 2
     ratio: [16, 9]
+    playbackId: FkR9028qVmReEBkeB9M9vSsCkd01JvdcvWo4e736CxfYA
 ---
 
 Yaleo brought me in to photograph and film its first out-of-state show at Kenley Amphitheatre in Layton, Utah. The Santana tribute act wanted a record of that milestone and material it could share with fans after the performance.
