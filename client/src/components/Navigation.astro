@@ -7,7 +7,11 @@ const navItems = [
   { label: "Photography", href: "https://galleries.shortboxstudio.com" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-];
+].map(({ label, href }) => ({
+  label,
+  href,
+  current: page === href ? "page" : page.startsWith(`${href}/`) ? "location" : undefined,
+} as const));
 ---
 <header class="site-header">
   <div class="shell nav-row">
@@ -15,10 +19,47 @@ const navItems = [
       <img class="brand-logo" src="/sudo-white-lockup.webp" width="224" height="205" alt="" decoding="async" />
     </a>
     <nav class="nav-links" aria-label="Main navigation">
-      {navItems.map(({ label, href }) => (
-        <a href={href} aria-current={page === href ? "page" : page.startsWith(`${href}/`) ? "location" : undefined}>{label}</a>
+      {navItems.map(({ label, href, current }) => (
+        <a href={href} aria-current={current}>{label}</a>
       ))}
     </nav>
     <DiscoveryCall placement="navigation" />
+    <button class="button button-secondary nav-menu" type="button" aria-haspopup="dialog" aria-controls="nav-drawer">
+      Menu
+    </button>
   </div>
+  <dialog id="nav-drawer" class="nav-drawer" aria-labelledby="nav-drawer-title">
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-header">
+        <h2 id="nav-drawer-title">Menu</h2>
+        <form method="dialog">
+          <button class="button button-secondary" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        {navItems.map(({ label, href, current }) => (
+          <a href={href} aria-current={current}>{label}</a>
+        ))}
+      </nav>
+      <DiscoveryCall placement="navigation" />
+    </div>
+  </dialog>
 </header>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>("#nav-drawer");
+  const menu = document.querySelector<HTMLButtonElement>(".nav-menu");
+
+  if (menu && drawer && typeof drawer.showModal === "function") {
+    const mobile = matchMedia("(max-width: 760px)");
+
+    menu.addEventListener("click", () => drawer.showModal());
+    drawer.addEventListener("click", (event) => {
+      if (event.target === drawer) drawer.close();
+    });
+    mobile.addEventListener("change", () => {
+      if (!mobile.matches) drawer.close();
+    });
+    menu.closest(".nav-row")?.setAttribute("data-drawer-ready", "");
+  }
+</script>
