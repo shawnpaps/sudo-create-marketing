@@ -1,18 +1,17 @@
 ---
 title: Your Friendly H2O Pros
-headline: A better digital experience for the neighborhood plumber.
+headline: A custom plumbing website the owners can update themselves
 classification: Client project
 industry: Home services
-services: [Website strategy, Web design, Website development, CMS development, Local SEO architecture]
+services: [Web design and development, Payload CMS, Housecall Pro integration, Local search]
 summary: A custom website for a neighborhood plumbing and water filtration company, designed around service discovery, customer trust, and a clear path to booking.
-introduction:
-  - A friendly neighborhood business deserves a website that feels as approachable as the people behind it.
-  - Sudo Create designed and developed a custom website that brings the company’s services, personality, and commitment to its community together.
 projectType: Custom website
 featured: true
-order: 1
+order: 40
 service: websites
-testimonial: adriana-s
+quote:
+  text: From designing our website to helping get everything up and running, he has been there every step of the way.
+  attribution: Adriana Sansone, Google review
 heroLayout: wide
 cover: /case-study-media/h2o-home-1440.webp
 coverSmall: /case-study-media/h2o-home-720.webp
@@ -20,15 +19,12 @@ coverWidth: 1440
 coverHeight: 900
 coverAlt: Your Friendly H2O Pros homepage with a team photo and a prominent online booking button
 socialImage: /case-study-media/h2o-social.jpg
-liveURL: https://yourfriendlyh2opros.com/
+liveURL: https://www.yourfriendlyh2opros.com/
 stack: [Astro, React, Payload CMS, Neon, Vercel]
-related: [adventures-md, tourpass]
+related: [evolutionary-blades, adventures-md]
 seo:
   title: Your Friendly H2O Pros — Custom Website Case Study | Sudo Create
   description: Explore how Sudo Create designed and developed a custom plumbing website focused on service discovery, customer trust, local SEO architecture, and flexible content management.
-conversion:
-  heading: Let’s build a website that works for your business.
-  copy: Whether you’re replacing an outdated website or building a stronger foundation for your growing business, we can create something that reflects who you are and makes it easier for customers to choose you.
 gallery:
   - src: /case-study-media/h2o-service.webp
     width: 1080
@@ -45,35 +41,21 @@ gallery:
     height: 844
     alt: Mobile homepage with the plumbing company’s team photo and compact navigation
     caption: The homepage on a phone.
-outcome:
-  - Homeowners have one place to explore services, learn about the company, and request help. The website can serve a visitor who needs a plumber right away and one who wants to understand their options first.
-  - The company has a flexible content foundation for new service pages, location information, and future marketing.
 ---
 
-## Finding a plumber should be straightforward.
+<span id="finding-a-plumber-should-be-straightforward"></span>
+When Adriana Sansone and her husband started their plumbing company in Riverview, Florida, she wanted a site that “didn't feel like every other plumbing website.” The couple also wanted to update it frequently, so the project had to give them control over the content as well as a design of their own.
 
-A homeowner researching water filtration has different questions from someone planning a replacement or dealing with a burst pipe. The website had to serve all of them across a large service area, help new customers feel comfortable calling, and give the team a way to keep the site current as its marketing grew.
+<span id="built-around-the-homeowner"></span>
+<span id="designed-for-local-discovery"></span>
+<span id="behind-the-build"></span>
 
-## Built around the homeowner.
+## A site the team can maintain
 
-We organized the site around the service a homeowner needs, the area they live in, and what they want to know about the people doing the work. Dedicated service pages explain individual offerings. Location pages connect those services to the communities the company serves. Reviews, FAQs, and easy-to-find booking links support the next decision.
+I built the site in Astro with Payload CMS. The owners can edit headings, swap in project photos, and manage service areas. Page templates let them add or update service-area content within the existing design. Dedicated service and location pages make it easier for homeowners to find the answers that apply to them. I also integrated Housecall Pro so the website could work with the system the company already uses.
 
-The design puts the company’s people and neighborhood identity front and center, with clear navigation and short paths to requesting help.
+<span id="what-we-delivered"></span>
 
-## Designed for local discovery.
+## What changed for the business
 
-County and city pages give homeowners a way to find information specific to where they live. They also give the business a consistent place to add local details and connect them to relevant services. That structure makes the site easier to navigate and gives the team a foundation for local search and future content.
-
-The current public sitemap lists nine service pages, nine county pages, and eighteen city pages.
-
-## Behind the build.
-
-Astro powers the public site. Payload CMS gives the team a structured way to manage services, locations, reviews, and other marketing content. Reusable layouts keep related pages consistent and let the team publish updates without rebuilding pages by hand. Neon provides the database infrastructure, and Vercel supports hosting and deployment.
-
-## What we delivered.
-
-- Responsive website design and development.
-- Dedicated service pages and location landing pages.
-- Online booking entry points and practical contact paths.
-- Customer reviews, educational content, and FAQs.
-- Structured content management and a foundation for local SEO.
+The owners now have a site they can keep current as their projects and service areas change. I helped get the site up and running, and Adriana highlighted that support in her Google review.

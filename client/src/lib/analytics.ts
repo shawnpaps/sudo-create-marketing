@@ -1,5 +1,5 @@
 import { gaId, metaId } from "./analytics-config";
-import { getService, projectTypes, type ServiceCategory } from "./conversion";
+import { getProjectType, getService, type ServiceCategory } from "./conversion";
 
 type EventName =
   | "discovery_call_clicked"
@@ -149,7 +149,7 @@ function metaLead() {
   // surfaces contain values this site cannot account for.
   if (location.hash || [...query].some(([key, value]) => {
     if (key === "service") return !getService(value);
-    if (key === "project_type") return !projectTypes.some((type) => type.value === value);
+    if (key === "project_type") return !getProjectType(value);
     return true;
   })) return;
   if (referrer && (referrer.search || referrer.hash || (!originRoute && referrer.pathname !== "/"))) return;

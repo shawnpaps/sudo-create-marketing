@@ -1,0 +1,26 @@
+---
+title: Dark Horse Performance and Recovery
+headline: A website for a Kansas City massage studio and coverage at Florida’s Strongest
+classification: Client project
+industry: Massage and recovery
+services: [Website development, Event photography, Event video]
+summary: A Webflow site for a Kansas City massage studio and event coverage at Florida’s Strongest 2026.
+projectType: Web design, photography & video
+order: 70
+service: combined
+stack: [Webflow]
+related: [yaleo, evolutionary-blades]
+links:
+  - label: View the Florida’s Strongest gallery
+    url: https://galleries.shortboxstudio.com/client/dark-horse-massage/sneakpeek
+videoSlots:
+  - id: floridas-strongest-2026
+    title: Florida’s Strongest 2026 event video
+    ratio: [16, 9]
+---
+
+Dark Horse Performance and Recovery wanted an online home for its Kansas City massage studio. I built the website in Webflow to give the studio a place to introduce the business online.
+
+## Covering Florida’s Strongest
+
+I also photographed and filmed for Dark Horse at Florida’s Strongest 2026. The website established a place to find the studio, and the event coverage gave the business original images and video from the competition.

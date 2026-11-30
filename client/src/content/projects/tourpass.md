@@ -9,8 +9,8 @@ introduction:
   - The music industry is built on relationships, from the artists on stage to the engineers, producers, promoters, and managers working behind the scenes.
   - Tourpass gives those connections a place to happen. Sudo Create drew on firsthand experience in music to design and build a dedicated professional network.
 projectType: Full-stack web app
-featured: true
-order: 2
+featured: false
+order: 80
 service: apps
 cover: /case-study-media/tourpass-home-1440.webp
 coverSmall: /case-study-media/tourpass-home-720.webp

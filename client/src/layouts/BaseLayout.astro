@@ -15,9 +15,9 @@ interface Props {
   service?: ServiceCategory;
 }
 
-const studioDescription = "Sudo Create is an independent Tampa Bay design and development studio building custom websites, applications, and digital experiences for businesses and founders.";
+const studioDescription = "Sudo Create is Shawn Papineau’s Tampa Bay digital media studio, making websites, photography, and video for small businesses.";
 const {
-  title = "Web Design & Custom App Development | Sudo Create",
+  title = "Websites, Photography & Video | Sudo Create",
   description = studioDescription,
   ogImage = "/og-image.jpg",
   noIndex = false,
@@ -38,9 +38,10 @@ const organization = {
   url: site.toString(),
   description: studioDescription,
   logo: new URL("/sudo_black.png", site).toString(),
-  areaServed: "United States",
+  areaServed: ["Tampa Bay, Florida", "United States"],
+  founder: { "@type": "Person", name: "Shawn Papineau" },
   sameAs: ["https://www.instagram.com/shawnpaps/", "https://www.linkedin.com/in/shawn-papineau"],
-  knowsAbout: ["Website design and development", "Application development", "E-commerce development"],
+  knowsAbout: ["Website design and development", "Photography", "Video production"],
 };
 ---
 <!doctype html>
@@ -50,7 +51,7 @@ const organization = {
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="theme-color" content="#111211" />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -74,9 +75,9 @@ const organization = {
       <div class="shell footer-grid">
         <div>
           <a class="brand footer-brand" href="/" aria-label="Sudo Create home">
-            <img class="footer-logo" src="/sudo_white.png" width="653" height="517" alt="" loading="lazy" decoding="async" />
+            <img class="footer-logo" src="/sudo-white-lockup.webp" width="224" height="205" alt="" loading="lazy" decoding="async" />
           </a>
-          <p>Tampa Bay roots, Midwest hospitality.</p>
+          <p>Websites, photography, and video.<br />Based in Tampa Bay, Florida.</p>
         </div>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/work">Work</a>

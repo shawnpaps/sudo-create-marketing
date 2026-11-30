@@ -1,0 +1,24 @@
+---
+interface Props {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  small?: { src: string; width: number };
+  sizes?: string;
+  priority?: boolean;
+}
+
+const { src, width, height, alt, small, sizes = "100vw", priority = false } = Astro.props;
+---
+<img
+  src={src}
+  srcset={small ? `${small.src} ${small.width}w, ${src} ${width}w` : undefined}
+  sizes={small ? sizes : undefined}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+  decoding="async"
+/>

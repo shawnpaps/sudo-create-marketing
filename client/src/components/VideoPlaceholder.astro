@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ResponsiveStill from "./ResponsiveStill.astro";
+
+type Props = CollectionEntry<"projects">["data"]["videoSlots"][number];
+
+const { id, title, ratio, poster } = Astro.props;
+---
+<figure class="video-placeholder" id={id} data-video-placeholder>
+  <div class="video-still" style={`aspect-ratio: ${ratio.join(" / ")}`}>
+    {poster && <ResponsiveStill {...poster} sizes="(max-width: 760px) 92vw, 46vw" />}
+  </div>
+  <figcaption>
+    <span>{title}</span>
+    <span>Video coming soon</span>
+  </figcaption>
+</figure>
