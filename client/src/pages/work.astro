@@ -2,19 +2,37 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InquirySection from "../components/InquirySection.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
-import { getCollection } from "astro:content";
+import { getPortfolioProjects } from "../lib/portfolio";
 
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = await getPortfolioProjects();
+const studio = projects.filter(({ data }) => data.classification === "Studio product");
+const clients = projects.filter(({ data }) => data.classification !== "Studio product");
 ---
-<BaseLayout title="Website & Application Case Studies | Sudo Create" description="Explore client websites and founder-led software products designed and built by Sudo Create.">
-  <header class="page-hero">
-    <div class="shell">
-      <h1 class="display">Useful things, well made.</h1>
-      <p>Explore websites built for clients and applications developed in the studio. Each project started with a specific problem and the people who needed it solved.</p>
-    </div>
+<BaseLayout title="Work | Sudo Create" description="Explore websites, photography and video made by Sudo Create for small businesses, plus independent studio projects.">
+  <header class="page-hero shell">
+    <h1 class="display">Work</h1>
+    <p>Websites, photography, and video for the people behind small businesses.</p>
+    <a class="button button-secondary" href="/videos/">Watch the video portfolio <span aria-hidden="true">↗</span></a>
   </header>
-  <section class="section" aria-label="Projects"><div class="shell"><ProjectGrid projects={projects} headingLevel="h2" /></div></section>
-  <InquirySection heading="The next one could be yours." placement="work-final">
-    <p>Have a website that needs a rethink or an application you want to bring to life? Tell me what you’re working on.</p>
+  <section class="section work-lead" aria-labelledby="selected-work">
+    <div class="shell">
+      <h2 class="display section-title" id="selected-work">Selected work</h2>
+      <ProjectGrid projects={clients.filter(({ data }) => data.featured)} layout="featured" />
+    </div>
+  </section>
+  <section class="section" aria-labelledby="client-work">
+    <div class="shell">
+      <h2 class="display section-title" id="client-work">More client work</h2>
+      <ProjectGrid projects={clients.filter(({ data }) => !data.featured)} />
+    </div>
+  </section>
+  <section class="section studio-work" aria-labelledby="studio-projects">
+    <div class="shell">
+      <h2 class="display section-title" id="studio-projects">Studio projects</h2>
+      <ProjectGrid projects={studio} layout="pair" />
+    </div>
+  </section>
+  <InquirySection heading="Have a project in mind?" placement="work-final">
+    <p>Tell me a little about what you’re working on and what you need.</p>
   </InquirySection>
 </BaseLayout>

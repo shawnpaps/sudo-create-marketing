@@ -4,6 +4,7 @@ import DiscoveryCall from "./DiscoveryCall.astro";
 const page = Astro.url.pathname.replace(/\/$/, "");
 const navItems = [
   { label: "Work", href: "/work" },
+  { label: "Photography", href: "https://galleries.shortboxstudio.com" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
 ];
@@ -11,7 +12,7 @@ const navItems = [
 <header class="site-header">
   <div class="shell nav-row">
     <a class="brand" href="/" aria-label="Sudo Create home">
-      <img class="brand-logo" src="/sudo_black.png" width="707" height="594" alt="" />
+      <img class="brand-logo" src="/sudo-white-lockup.webp" width="224" height="205" alt="" decoding="async" />
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       {navItems.map(({ label, href }) => (

@@ -9,8 +9,8 @@ introduction:
   - The best part of tabletop gaming is the people sitting around the table.
   - "Boardstate is a digital companion for Magic: The Gathering players, designed to support Commander games and draft nights while keeping the focus on the game."
 projectType: Companion app
-featured: true
-order: 4
+featured: false
+order: 90
 service: apps
 cover: /case-study-media/boardstate-home-900.webp
 coverSmall: /case-study-media/boardstate-home-720.webp

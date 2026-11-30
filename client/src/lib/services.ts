@@ -3,35 +3,31 @@ import type { ServiceCategory } from "./conversion";
 interface Service {
   id: ServiceCategory;
   name: string;
-  headline: string;
   summary: string;
-  capabilities: string[];
-  projects: { id: string; name: string }[];
+  capabilities: string;
+  project: string;
 }
 
 export const services: Service[] = [
   {
     id: "websites",
-    name: "Website design and development",
-    headline: "Websites that turn interest into action.",
-    summary: "Give people a clear reason to choose your business. We build fast, distinctive websites that explain what you do, earn trust, and make the next step easy.",
-    capabilities: ["Custom websites and redesigns", "Lead-generation sites and campaign landing pages", "Content management and migration", "Responsive design and development", "Performance, accessibility, and technical SEO"],
-    projects: [{ id: "h2o-pros", name: "Your Friendly H2O Pros" }, { id: "keystone-yoga", name: "Keystone Yoga" }, { id: "adventures-md", name: "Adventures MD" }],
+    name: "Web Design",
+    summary: "Give customers a clear place to learn what you do and take the next step. I design and build sites that reflect your business and are straightforward to keep current.",
+    capabilities: "New sites, redesigns, content management, local search foundations, and online stores.",
+    project: "h2o-pros",
   },
   {
-    id: "apps",
-    name: "Custom application development",
-    headline: "Turn your idea into something people can use.",
-    summary: "From a first product release to a tool that makes your business run better, we build maintainable software around the way people actually work.",
-    capabilities: ["Product strategy and prototyping", "MVPs and full-stack web applications", "Internal tools and customer portals", "Subscription software and ongoing product development"],
-    projects: [{ id: "tourpass", name: "Tourpass" }, { id: "boardstate", name: "Boardstate" }],
+    id: "photography",
+    name: "Photography",
+    summary: "Show the people, spaces, and everyday details that make your business recognizable. Use the images on your site, in listings, and across your social channels.",
+    capabilities: "Portraits, spaces, events, and editorial photography for small businesses.",
+    project: "evolutionary-blades",
   },
   {
-    id: "commerce",
-    name: "E-commerce development",
-    headline: "Make it easier for customers to buy.",
-    summary: "Build a storefront that feels like your brand, helps people find the right products, and gives them a straightforward path to checkout.",
-    capabilities: ["Shopify and custom storefronts", "Product discovery and collection systems", "Checkout experience and store integrations", "Responsive design and performance"],
-    projects: [],
+    id: "video",
+    name: "Video",
+    summary: "Give people a feel for a place, hear from the founder, or see what it’s like to be at an event. I handle production from planning and filming through the final edit.",
+    capabilities: "Walkthroughs, interviews, event recaps, and short edits for your website and social channels.",
+    project: "prana-eleven",
   },
 ];
