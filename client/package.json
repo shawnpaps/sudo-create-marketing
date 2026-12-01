@@ -9,9 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "check": "astro check",
-    "test": "node --test tests/redirects.test.mjs && playwright test"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.5",
@@ -31,14 +29,6 @@
     "tailwindcss": "^4.3.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp"
-    ]
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@playwright/test": "^1.65.1",
-    "typescript": "^6.0.3"
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
   }
 }

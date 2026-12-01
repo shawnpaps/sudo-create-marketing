@@ -1,5 +1,5 @@
 import { gaId, metaId } from "./analytics-config";
-import { getService, projectTypes, type ServiceCategory } from "./conversion";
+import { getProjectType, getService, type ServiceCategory } from "./conversion";
 
 type EventName =
   | "discovery_call_clicked"
@@ -30,7 +30,7 @@ const campaignKey = "sudo-campaign";
 const discoveryKey = "sudo-discovery-entry";
 const campaignFields = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 type Campaign = Partial<Record<(typeof campaignFields)[number] | "referral_origin", string>>;
-const pathPattern = /^\/(?:work(?:\/[a-z0-9-]+)?|services(?:\/(?:website-design-development|custom-web-app-development))?|about|contact|thanks)?\/?$/;
+const pathPattern = /^\/(?:work(?:\/[a-z0-9-]+)?|services|about|contact|thanks)?\/?$/;
 const sourcePattern = /^[a-z0-9][a-z0-9_-]{0,79}$/i;
 
 type VendorCommand = (...args: unknown[]) => void;
@@ -149,7 +149,7 @@ function metaLead() {
   // surfaces contain values this site cannot account for.
   if (location.hash || [...query].some(([key, value]) => {
     if (key === "service") return !getService(value);
-    if (key === "project_type") return !projectTypes.some((type) => type.value === value);
+    if (key === "project_type") return !getProjectType(value);
     return true;
   })) return;
   if (referrer && (referrer.search || referrer.hash || (!originRoute && referrer.pathname !== "/"))) return;

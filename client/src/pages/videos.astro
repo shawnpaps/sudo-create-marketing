@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import InquirySection from "../components/InquirySection.astro";
+import ProjectVideo from "../components/ProjectVideo.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const videos = (await getCollection("videos")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Video Portfolio | Sudo Create" description="Watch event recaps and promotional videos by Shawn Papineau of Sudo Create.">
+  <header class="page-hero shell">
+    <h1 class="display" id="video-portfolio">Video portfolio</h1>
+    <p>Event recaps and promos by Shawn Papineau.</p>
+  </header>
+  <section class="section work-lead" aria-labelledby="video-portfolio">
+    <div class="shell media-grid">
+      {videos.map(({ data: { id, title, ratio, poster, playbackId } }) => (
+        <ProjectVideo {id} {title} {ratio} {poster} {playbackId} />
+      ))}
+    </div>
+  </section>
+  <InquirySection heading="Have a video project in mind?" placement="videos-final" service="video">
+    <p>Tell me what you’d like to film and where you plan to share it.</p>
+  </InquirySection>
+</BaseLayout>

@@ -1,28 +1,52 @@
 export const discoveryCall = {
   label: "Request a discovery call",
-  path: "/contact/",
+  path: "/contact",
 };
 
 export const serviceProjectTypes = {
-  websites: "new-website",
-  apps: "custom-application",
-  commerce: "ecommerce",
-  maintenance: "website-maintenance",
+  websites: "website",
+  photography: "photography",
+  video: "video",
+  combined: "website-media",
+  apps: "other",
+  commerce: "website",
 } as const;
 
 export type ServiceCategory = keyof typeof serviceProjectTypes;
 
 export const projectTypes = [
-  { value: "new-website", label: "New website", service: "websites" },
-  { value: "website-redesign", label: "Website redesign", service: "websites" },
-  { value: "custom-application", label: "Custom application", service: "apps" },
-  { value: "mvp", label: "MVP or digital product", service: "apps" },
-  { value: "ecommerce", label: "E-commerce website", service: "commerce" },
-  { value: "website-maintenance", label: "Hosting, maintenance, or ongoing support", service: "maintenance" },
-  { value: "other", label: "Something else" },
+  { value: "website", label: "Website", service: "websites" },
+  { value: "photography", label: "Photography", service: "photography" },
+  { value: "video", label: "Video", service: "video" },
+  { value: "website-media", label: "Website + Photo/Video", service: "combined" },
+  { value: "other", label: "Other" },
 ] as const;
 
 export type ProjectType = (typeof projectTypes)[number]["value"];
+
+const legacyProjectServices = {
+  "new-website": "websites",
+  "website-redesign": "websites",
+  "custom-application": "apps",
+  mvp: "apps",
+  ecommerce: "commerce",
+} as const;
+
+export const projectTypeValues = [...projectTypes.map(({ value }) => value), ...Object.keys(legacyProjectServices)];
+
+export function getProjectService(value: string | null): ServiceCategory | undefined {
+  if (value && Object.hasOwn(legacyProjectServices, value)) {
+    return legacyProjectServices[value as keyof typeof legacyProjectServices];
+  }
+  const option = projectTypes.find(({ value: key }) => key === value);
+  return option && "service" in option ? option.service : undefined;
+}
+
+export function getProjectType(value: string | null): ProjectType | undefined {
+  const option = projectTypes.find(({ value: key }) => key === value);
+  const service = getProjectService(value);
+  return option?.value ?? (service && serviceProjectTypes[service]);
+}
 
 export function getService(value: string | null): ServiceCategory | undefined {
   return value && Object.hasOwn(serviceProjectTypes, value) ? value as ServiceCategory : undefined;

@@ -1,5 +1,5 @@
 import { track } from "./analytics";
-import { discoveryCall, getService, projectTypes, serviceProjectTypes } from "./conversion";
+import { discoveryCall, getProjectService, getProjectType, getService, projectTypes, serviceProjectTypes } from "./conversion";
 
 export function initializeInquiry() {
   const form = document.querySelector<HTMLFormElement>("[data-inquiry]");
@@ -8,23 +8,24 @@ export function initializeInquiry() {
   const projectType = form?.querySelector<HTMLSelectElement>('[name="project_type"]');
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const error = form?.querySelector<HTMLElement>("[data-form-error]");
-  const status = form?.querySelector<HTMLElement>("[data-form-status]");
+  const status = document.querySelector<HTMLElement>("[data-form-status]");
   if (!form || !success || !heading || !projectType || !button || !error || !status) return;
-  // Safe if a page integration initializes the module more than once.
-  if (form.dataset.inquiryInitialized) return;
-  form.dataset.inquiryInitialized = "true";
 
   const query = new URLSearchParams(location.search);
-  const selectedType = projectTypes.find(({ value }) => value === query.get("project_type"));
+  const requestedType = query.get("project_type");
+  const selectedType = getProjectType(requestedType);
   const selectedService = getService(query.get("service"));
+  const initialType = selectedType ?? (selectedService ? serviceProjectTypes[selectedService] : "");
+  const initialService = selectedService && serviceProjectTypes[selectedService] === initialType
+    ? selectedService : getProjectService(requestedType);
   if (!projectType.value) {
-    projectType.value = selectedType?.value ?? (selectedService ? serviceProjectTypes[selectedService] : "");
+    projectType.value = initialType;
   }
 
-  const context = () => {
-    const option = projectTypes.find(({ value }) => value === projectType.value);
-    return { service: option && "service" in option ? option.service : undefined };
-  };
+  const context = () => ({
+    service: projectType.value === initialType ? initialService ?? getProjectService(projectType.value)
+      : getProjectService(projectType.value),
+  });
 
   form.addEventListener("input", () => track("project_inquiry_started", context()), { once: true });
   let pending = false;
@@ -77,6 +78,7 @@ export function initializeInquiry() {
       button.disabled = false;
       button.textContent = discoveryCall.label;
       error.textContent = "I couldn’t confirm your inquiry went through. Your details are still here. Try again or email hello@sudocreate.studio.";
+      if (document.activeElement === document.body) button.focus();
       track("project_inquiry_failed", context());
       return;
     }

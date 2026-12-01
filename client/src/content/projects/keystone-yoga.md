@@ -1,31 +1,25 @@
 ---
 title: Keystone Yoga
+headline: Simplifying the website for a Brandon power yoga studio
 classification: Client website
 summary: A complete website redesign for a Brandon, Florida yoga studio, giving new and returning students a clear place to explore classes, find events, and plan a visit.
 projectType: Website redesign
 featured: false
-order: 5
+order: 60
 service: websites
 inquiryType: website-redesign
-services: [Website redesign, Website development, Client handoff]
-seo:
-  title: Keystone Yoga — Brandon Website Redesign | Sudo Create
-  description: A website redesign for Keystone Yoga in Brandon, Florida. Shawn created clear paths to classes, events, and booking, with a walkthrough for the studio owner.
-outcome:
-  - The redesigned website gives new students a place to explore classes and returning students a direct path to the schedule, events, and booking.
-  - Kristen received a walkthrough of the new features so she could use them after handoff.
 testimonial: kristen-m
-cover: /project-covers/keystone-yoga.svg
-coverAlt: An illustrated Keystone Yoga studio pass with a rolled mat and a sun
+related: [adventures-md, h2o-pros]
 liveURL: https://www.keystoneyogafl.com/
 ---
 
-## A clearer introduction to the studio
+<span id="a-clearer-introduction-to-the-studio"></span>
+Keystone Yoga already had a functional site and an established foundation in search. The design needed a refresh, and the redesign gave me an opportunity to consolidate pages and make the site easier to navigate.
 
-Keystone Yoga needed its website to serve two kinds of visitors. Someone new to the studio might need help choosing a class. A returning student might just want to find the schedule or see what’s coming up.
+<span id="a-complete-redesign-of-the-existing-website"></span>
 
-## A complete redesign of the existing website
+## Bringing related information together
 
-Sudo Create redesigned the site around those journeys. The homepage introduces the studio and its classes, with clear paths to class information and upcoming events. Visitors who are ready to practice can go straight to booking.
+I redesigned the site and brought related content together so visitors had fewer pages to sort through. I also added structured data, clarified business details, and worked on the FAQs so people and search tools could more easily find answers about the studio. An AI audit helped me identify where the site could provide clearer information.
 
-Shawn worked directly with Kristen throughout the redesign, shared progress as the work took shape, and walked her through the new features so she could use them after handoff.
+I worked directly with the studio owner throughout the redesign and walked her through the changes so she could use them after handoff.
