@@ -17,7 +17,7 @@ service: photography-video
 related: [prana-eleven, dark-horse-performance-and-recovery]
 links:
   - label: View the Layton gallery
-    url: https://galleries.shortboxstudio.com/client/yaleo-live-in-layton-utah/gallery
+    url: https://portfolio.sudocreate.studio/client/yaleo-live-in-layton-utah/gallery
 videoSlots:
   - id: layton-recap-1
     title: Yaleo live in Layton, recap 1
