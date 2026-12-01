@@ -5,7 +5,8 @@ const reviews = (await getCollection("testimonials", ({ data }) => data.featured
   .sort((a, b) => a.data.sortOrder - b.data.sortOrder || a.id.localeCompare(b.id))
   .map(({ id, data, body }) => {
     const quote = body?.trim() ?? "";
-    const excerpt = quote.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() ?? quote;
+    const excerpt = data.excerpt ?? quote.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() ?? quote;
+    if (!quote.includes(excerpt)) throw new Error(`Review excerpt must be verbatim: ${id}`);
     return { id, data, quote, excerpt };
   })
   .filter(({ quote }) => quote.length > 0);
@@ -24,7 +25,9 @@ const reviews = (await getCollection("testimonials", ({ data }) => data.featured
                 <span aria-hidden="true">{"★".repeat(data.rating)}{"☆".repeat(5 - data.rating)}</span>
                 <span class="sr-only">{data.rating} out of 5 stars</span>
               </div>
-              {data.source && <span class="reference-source">{data.source} review</span>}
+              {data.source && (data.sourceUrl
+                ? <a class="reference-source text-link" href={data.sourceUrl}>{data.source} review</a>
+                : <span class="reference-source">{data.source} review</span>)}
             </div>
             <div class="reference-words">
               <blockquote class="reference-desktop"><p>{quote}</p></blockquote>

@@ -2,13 +2,18 @@
 title: Prana Eleven
 headline: Launching a waterfront retreat in Tampa.
 classification: Client project
+role: Photography, filming, and editing
+shootLocation: Tampa, Florida
+serviceLinks:
+  - label: Commercial & Brand Photography
+    path: /services/brand-photography/
 industry: Retreats and venue hire
 services: [Photography, Video production]
 summary: Launch photography and video for a luxury waterfront property in Tampa.
 projectType: Photography & video
 featured: true
 order: 10
-service: video
+service: photography-video
 related: [evolutionary-blades, yaleo]
 links:
   - label: View the Prana Eleven gallery

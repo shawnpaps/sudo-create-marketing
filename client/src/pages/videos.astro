@@ -6,19 +6,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const videos = (await getCollection("videos")).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Video Portfolio | Sudo Create" description="Watch event recaps and promotional videos by Shawn Papineau of Sudo Create.">
+<BaseLayout title="Brand Video & Event Films | Sudo Create" description="Watch promotional films and event recaps by Shawn Papineau. Sudo Create is based in Plant City, serving businesses and events across Tampa Bay and Polk County.">
   <header class="page-hero shell">
     <h1 class="display" id="video-portfolio">Video portfolio</h1>
-    <p>Event recaps and promos by Shawn Papineau.</p>
+    <p>Brand films, event recaps, and promos by Shawn Papineau. Based in Plant City, serving Tampa Bay and Polk County.</p>
+    <p>Looking for a property walkthrough or interview? See <a class="text-link" href="/work/prana-eleven/">Prana Eleven’s Tampa launch</a>. For live music, watch <a class="text-link" href="/work/yaleo/">Yaleo in Layton, Utah</a>.</p>
+    <p><a class="text-link" href="/services/event-photography-videography/">Plan event coverage</a> or <a class="text-link" href="/services/brand-photography/">combine brand photography and video</a>.</p>
   </header>
   <section class="section work-lead" aria-labelledby="video-portfolio">
     <div class="shell media-grid">
-      {videos.map(({ data: { id, title, ratio, poster, playbackId } }) => (
-        <ProjectVideo {id} {title} {ratio} {poster} {playbackId} />
+      {videos.map(({ data }) => (
+        <ProjectVideo {...data} />
       ))}
     </div>
   </section>
-  <InquirySection heading="Have a video project in mind?" placement="videos-final" service="video">
+  <InquirySection heading="Tell me about your shoot." placement="videos-final" service="video">
     <p>Tell me what you’d like to film and where you plan to share it.</p>
   </InquirySection>
 </BaseLayout>

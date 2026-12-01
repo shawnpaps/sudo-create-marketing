@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ClientQuote from "../components/ClientQuote.astro";
 import CustomerReferences from "../components/CustomerReferences.astro";
 import DiscoveryCall from "../components/DiscoveryCall.astro";
 import FounderPortrait from "../components/FounderPortrait.astro";
 import InquirySection from "../components/InquirySection.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
+import ServiceAreas from "../components/ServiceAreas.astro";
+import { portfolioUrl } from "../lib/site";
 import ServiceOverview from "../components/ServiceOverview.astro";
 import { getPortfolioProjects } from "../lib/portfolio";
 
@@ -28,9 +29,10 @@ const featured = (await getPortfolioProjects())
                     <span>Visual</span> <span>media</span>{" "}
                     <span>marketing for</span> <span>small businesses.</span>
                 </h1>
+                <p>Commercial photography and videography for small businesses, culture-driven brands, events, and live music. Based in Plant City, serving Tampa Bay and Polk County.</p>
                 <div class="inline-actions">
-                    <DiscoveryCall placement="home-hero" />
-                    <a class="button button-secondary" href="/work">
+                    <DiscoveryCall placement="home-hero" service="photography-video" />
+                    <a class="button button-secondary" href="/work/">
                         View work <span aria-hidden="true">↗</span>
                     </a>
                 </div>
@@ -55,7 +57,10 @@ const featured = (await getPortfolioProjects())
         </figure>
     </section>
     <div class="proof-strip">
-        <div class="shell"><ClientQuote id="kristen-m" /></div>
+        <div class="shell"><figure class="client-quote">
+            <blockquote><p>“He was able to capture everything needed, plus what I didn't know I needed.”</p></blockquote>
+            <figcaption>Wendy T, founder of <a href="/work/prana-eleven/" class="text-link">Prana Eleven</a></figcaption>
+        </figure></div>
     </div>
     <section class="section home-work" aria-labelledby="selected-work">
         <div class="shell">
@@ -63,7 +68,7 @@ const featured = (await getPortfolioProjects())
                 <h2 class="display section-title" id="selected-work">
                     Selected work
                 </h2>
-                <a class="text-link" href="/work">
+                <a class="text-link" href="/work/">
                     All work <span aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -71,27 +76,30 @@ const featured = (await getPortfolioProjects())
         </div>
     </section>
     <ServiceOverview />
+    <div class="shell py-6"><a class="text-link" href={portfolioUrl}>View photography portfolio</a></div>
     <section class="section founder-section">
         <div class="shell founder-grid">
             <FounderPortrait />
             <div class="founder-copy">
                 <h2 class="display">Hi, I’m Shawn.</h2>
                 <p>
-                    I started Sudo Create to bring the website and the work that
-                    goes into it under one roof. I design, build, photograph,
-                    and film, and you’ll work directly with me from our first
-                    conversation through delivery.
+                    I photograph and film the people, spaces, and moments that
+                    make a business its own. From brand shoots to events and live
+                    music, you’ll work directly with me from planning through the
+                    final edit. I also build websites when your project needs one.
                 </p>
-                <a class="text-link" href="/about">
+                <a class="text-link" href="/about/">
                     Meet the founder <span aria-hidden="true">↗</span>
                 </a>
             </div>
         </div>
     </section>
+    <ServiceAreas />
     <CustomerReferences />
     <InquirySection
-        heading="Tell me what you’re working on."
+        heading="Tell me about your shoot."
         placement="home-final"
+        service="photography-video"
     >
         <p>
             A rough idea is enough to start. We can talk through what you need

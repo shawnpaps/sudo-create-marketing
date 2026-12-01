@@ -8,10 +8,11 @@ const projects = await getPortfolioProjects();
 const studio = projects.filter(({ data }) => data.classification === "Studio product");
 const clients = projects.filter(({ data }) => data.classification !== "Studio product");
 ---
-<BaseLayout title="Work | Sudo Create" description="Explore websites, photography and video made by Sudo Create for small businesses, plus independent studio projects.">
+<BaseLayout title="Work | Sudo Create" description="Explore photography, video, and websites made by Sudo Create for small businesses, plus independent studio projects.">
   <header class="page-hero shell">
     <h1 class="display">Work</h1>
-    <p>Websites, photography, and video for the people behind small businesses.</p>
+    <p>Brand photography, event coverage, and video for businesses, venues, and artists. Web projects sit alongside the media made for them.</p>
+    <a class="text-link" href="https://portfolio.sudocreate.studio/">View photography portfolio</a>
     <a class="button button-secondary" href="/videos/">Watch the video portfolio <span aria-hidden="true">↗</span></a>
   </header>
   <section class="section work-lead" aria-labelledby="selected-work">
