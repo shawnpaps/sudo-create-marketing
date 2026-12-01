@@ -2,13 +2,18 @@
 title: Yaleo, the Ultimate Santana Experience
 headline: On the road with the Ultimate Santana Experience
 classification: Client project
+role: Live music photography, filming, and two recap edits
+shootLocation: Kenley Amphitheatre, Layton, Utah
+serviceLinks:
+  - label: Event Photography & Videography
+    path: /services/event-photography-videography/
 industry: Live music
 services: [Live music photography, Event video]
 summary: Photography and two recap edits for the Santana tribute act’s first out-of-state show in Layton, Utah.
 projectType: Photography & video
 featured: true
 order: 30
-service: video
+service: photography-video
 related: [prana-eleven, dark-horse-performance-and-recovery]
 links:
   - label: View the Layton gallery

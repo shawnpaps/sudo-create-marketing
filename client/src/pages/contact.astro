@@ -13,7 +13,7 @@ if (!/^[a-f0-9]{32}$/i.test(destination)) {
 
 <BaseLayout
     title="Request a Discovery Call | Sudo Create"
-    description="Tell Shawn what you’re planning for your website, photography, or video. Request a discovery call with Sudo Create."
+    description="Plan a photography, video, or website project with Shawn Papineau. Sudo Create is based in Plant City, serving Tampa Bay and Polk County."
 >
     <section class="contact-section">
         <div class="shell contact-grid">
@@ -23,6 +23,7 @@ if (!/^[a-f0-9]{32}$/i.test(destination)) {
                     Tell me a little about what you're trying to achieve! I’ll
                     get back to you personally to find a time to talk.
                 </p>
+                <p>Based in Plant City, Florida. Serving Tampa Bay and Polk County.</p>
             </div>
             <div class="contact-card">
                 <p class="sr-only" data-form-status role="status"></p>
@@ -84,6 +85,14 @@ if (!/^[a-f0-9]{32}$/i.test(destination)) {
                                     <option value={value}>{label}</option>
                                 ))}
                             </select>
+                        </div>
+                        <div>
+                            <label for="shoot-date">Shoot date <span>(optional)</span></label>
+                            <input id="shoot-date" name="shoot_date" type="date" />
+                        </div>
+                        <div>
+                            <label for="shoot-location">Shoot location <span>(optional)</span></label>
+                            <input id="shoot-location" name="shoot_location" maxlength="200" placeholder="City or venue" />
                         </div>
                         <div class="field-full">
                             <label for="budget">
@@ -156,7 +165,7 @@ if (!/^[a-f0-9]{32}$/i.test(destination)) {
                         <br />
                         Shawn, Founder of Sudo Create
                     </p>
-                    <a href="/work" class="text-link">
+                    <a href="/work/" class="text-link">
                         Explore our work
                     </a>
                 </div>

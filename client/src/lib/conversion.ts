@@ -1,12 +1,13 @@
 export const discoveryCall = {
   label: "Request a discovery call",
-  path: "/contact",
+  path: "/contact/",
 };
 
 export const serviceProjectTypes = {
   websites: "website",
   photography: "photography",
   video: "video",
+  "photography-video": "photography-video",
   combined: "website-media",
   apps: "other",
   commerce: "website",
@@ -18,6 +19,7 @@ export const projectTypes = [
   { value: "website", label: "Website", service: "websites" },
   { value: "photography", label: "Photography", service: "photography" },
   { value: "video", label: "Video", service: "video" },
+  { value: "photography-video", label: "Photography + Video", service: "photography-video" },
   { value: "website-media", label: "Website + Photo/Video", service: "combined" },
   { value: "other", label: "Other" },
 ] as const;

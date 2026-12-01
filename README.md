@@ -1,6 +1,6 @@
 # Sudo Create
 
-Sudo Create is Shawn Papineau’s Tampa Bay digital media studio, making websites, photography, and video for small businesses.
+Sudo Create is Shawn Papineau’s visual media studio, based in Plant City, Florida. The studio makes commercial and brand photography, event photography and video, brand films, and live music coverage across Tampa Bay and Polk County. Web design can complement a media project.
 
 This repository contains the public Astro site in `client/`. Project case studies live alongside the code as Markdown content and are validated by an Astro content collection.
 
@@ -34,6 +34,8 @@ Create one Vercel project from this repository.
 - Output directory: `dist`
 
 ## Before production deploy
+
+See the [photography and local search handoff](docs/photography-local-search-handoff.md) for this release’s routes, verification, known media gaps, and launch checklist.
 
 1. Confirm the case-study pages, project links, and any outstanding media approvals.
 2. Run an approved FormSubmit submission with the intended destination and confirm the email arrives from that environment. Activate the destination if FormSubmit requires it.

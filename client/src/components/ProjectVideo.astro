@@ -4,12 +4,14 @@ import ResponsiveStill from "./ResponsiveStill.astro";
 
 type Props = CollectionEntry<"projects">["data"]["videoSlots"][number];
 
-const { id, title, ratio, poster, playbackId } = Astro.props;
+const { id, title, ratio, poster, playbackId, captionsAvailable } = Astro.props;
 const playerUrl = playbackId ? new URL(`https://player.mux.com/${playbackId}`) : undefined;
 
 if (playerUrl) {
   playerUrl.searchParams.set("disable-mux-data", "true");
-  if (poster) playerUrl.searchParams.set("poster", new URL(poster.src, Astro.url).href);
+  const thumbnail = poster ? new URL(poster.src, Astro.site).href
+    : `https://image.mux.com/${playbackId}/thumbnail.webp?time=0&width=1280`;
+  playerUrl.searchParams.set("poster", thumbnail);
 }
 ---
 <figure class="project-video" id={id} data-video-placeholder={playerUrl ? undefined : true}>
@@ -26,6 +28,7 @@ if (playerUrl) {
   </div>
   <figcaption>
     <span>{title}</span>
+    {captionsAvailable && <span>Captions available in the player</span>}
     {!playerUrl && <span>Video coming soon</span>}
   </figcaption>
 </figure>

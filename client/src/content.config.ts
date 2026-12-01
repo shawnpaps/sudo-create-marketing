@@ -17,6 +17,7 @@ const videoSlot = z.object({
   ratio: z.tuple([z.number().int().positive(), z.number().int().positive()]).default([16, 9]),
   poster: image.optional(),
   playbackId: z.string().regex(/^[A-Za-z0-9]+$/).optional(),
+  captionsAvailable: z.boolean().default(false),
 });
 
 const projects = defineCollection({
@@ -24,7 +25,10 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     classification: z.string(),
-    service: z.enum(["websites", "apps", "commerce", "photography", "video", "combined"]).optional(),
+    service: z.enum(["websites", "apps", "commerce", "photography", "video", "photography-video", "combined"]).optional(),
+    shootLocation: z.string().optional(),
+    role: z.string().optional(),
+    serviceLinks: z.array(z.object({ label: z.string(), path: z.string().startsWith("/") })).default([]),
     summary: z.string(),
     headline: z.string().optional(),
     projectName: z.string().optional(),
@@ -78,6 +82,8 @@ const testimonials = defineCollection({
     role: z.string().nullable().default(null),
     rating: z.number().int().min(1).max(5),
     source: z.string().optional(),
+    sourceUrl: z.url().optional(),
+    excerpt: z.string().optional(),
     featured: z.boolean().default(false),
     sortOrder: z.number().int().nonnegative(),
   }),

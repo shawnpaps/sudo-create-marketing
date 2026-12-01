@@ -32,6 +32,7 @@ interface Props {
 const { project, related } = Astro.props;
 const { Content } = await render(project);
 const data = project.data;
+const mediaProject = data.services.some((name) => /photo|video|film/i.test(name));
 const service = services.find(({ id }) => id === data.service);
 ---
 <BaseLayout
@@ -41,10 +42,11 @@ const service = services.find(({ id }) => id === data.service);
   project={project.id}
   classification={data.classification}
   service={data.service}
+  breadcrumbName={data.title}
 >
   <header class:list={["case-opening", !data.cover && "case-opening-text"]} data-project={project.id}>
     <div class="shell">
-      <a class="back-link" href="/work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back-link" href="/work/"><span aria-hidden="true">←</span> All work</a>
       <div class="case-heading">
         <h1 class="display">{data.projectName ?? data.title}</h1>
         <p>{data.summary}</p>
@@ -58,9 +60,12 @@ const service = services.find(({ id }) => id === data.service);
     <div class="shell case-story-grid">
       <dl class="case-facts">
         <div><dt>Scope</dt><dd>{data.services.length ? data.services.join(" · ") : data.projectType}</dd></div>
+        {data.shootLocation && <div><dt>Shoot location</dt><dd>{data.shootLocation}</dd></div>}
+        {data.role && <div><dt>Shawn’s role</dt><dd>{data.role}</dd></div>}
+        {data.serviceLinks.length > 0 && <div><dt>Plan a shoot</dt><dd>{data.serviceLinks.map(({ label, path }) => <p><a class="text-link" href={path}>{label}</a></p>)}</dd></div>}
         {data.industry && <div><dt>Industry</dt><dd>{data.industry}</dd></div>}
         {data.stack.length > 0 && <div><dt>Built with</dt><dd>{data.stack.join(" · ")}</dd></div>}
-        {service && <div><dt>Service</dt><dd><a class="text-link" href={`/services#${service.id}`}>{service.name}</a></dd></div>}
+        {service && <div><dt>Service</dt><dd><a class="text-link" href={service.path}>{service.name}</a></dd></div>}
       </dl>
       <article class="project-prose" aria-label={`${data.title} case study`}>
         {data.headline && <h2>{data.headline}</h2>}
@@ -128,7 +133,7 @@ const service = services.find(({ id }) => id === data.service);
       </div>
     </section>
   )}
-  <InquirySection heading={data.conversion?.heading ?? "Have a project in mind?"} placement="case-study" service={data.service} project={project.id} inquiryType={data.inquiryType}>
+  <InquirySection heading={data.conversion?.heading ?? (mediaProject ? "Tell me about your shoot." : "Have a project in mind?")} placement="case-study" service={data.service} project={project.id} inquiryType={data.inquiryType}>
     <p>{data.conversion?.copy ?? "Tell me what you’re working on and what you’d like to make."}</p>
   </InquirySection>
 </BaseLayout>

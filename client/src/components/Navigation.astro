@@ -3,16 +3,23 @@ import DiscoveryCall from "./DiscoveryCall.astro";
 
 const page = Astro.url.pathname.replace(/\/$/, "");
 const navItems = [
-  { label: "Work", href: "/work" },
-  { label: "Photography", href: "https://galleries.shortboxstudio.com" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
+  { label: "Work", href: "/work/" },
+  { label: "Photography", href: "/services/brand-photography/" },
+  { label: "Services", href: "/services/" },
+  { label: "About", href: "/about/" },
 ].map(({ label, href }) => ({
   label,
   href,
-  current: page === href ? "page" : page.startsWith(`${href}/`) ? "location" : undefined,
+  current: `${page}/` === href ? "page" : `${page}/`.startsWith(href) ? "location" : undefined,
 } as const));
 ---
+<noscript><style>
+  @media (max-width: 760px) {
+    .nav-row > .nav-links { display: flex; }
+    .nav-row > [data-discovery-call] { display: inline-flex; }
+    .nav-row > .nav-menu { display: none; }
+  }
+</style></noscript>
 <header class="site-header">
   <div class="shell nav-row">
     <a class="brand" href="/" aria-label="Sudo Create home">

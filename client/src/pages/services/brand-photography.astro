@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DiscoveryCall from "../../components/DiscoveryCall.astro";
+import FrequentlyAsked from "../../components/FrequentlyAsked.astro";
+import InquirySection from "../../components/InquirySection.astro";
+import ProjectGrid from "../../components/ProjectGrid.astro";
+import ProjectVideo from "../../components/ProjectVideo.astro";
+import ResponsiveStill from "../../components/ResponsiveStill.astro";
+import ServiceAreas from "../../components/ServiceAreas.astro";
+import { getPortfolioProjects } from "../../lib/portfolio";
+import { portfolioUrl, serviceSchema } from "../../lib/site";
+
+const projects = await getPortfolioProjects();
+const proof = ["evolutionary-blades", "prana-eleven"].map((id) => projects.find((project) => project.id === id)!);
+const selects = proof[0].data.gallery.slice(0, 3);
+const description = "Commercial and brand photography for small businesses, brands, and venues. Work with Shawn Papineau in Plant City, Tampa Bay, and Polk County.";
+const questions = [
+  ["What can a brand shoot include?", "We can photograph the people behind the business, portraits, the space, and the details of your work. We’ll plan a shot list around where you need the images. Evolutionary Blades’ Plant City shoot focused on Sonny and his mobile barbershop; Prana Eleven’s Tampa launch showed the waterfront property."],
+  ["Can I book photography and video together?", "Yes. We can plan stills and video as one project. For Prana Eleven, I photographed the property, filmed a Peerspace walkthrough and founder interview, and edited versions for different uses. Tell me which formats you need so we can scope the shoot together."],
+  ["Where can I use the photographs?", "Your website, business listings, social channels, and campaign materials can all shape the shot list. We’ll agree on the intended uses and delivery needs when we scope your project."],
+  ["Where do you travel for shoots?", "I’m based in Plant City and serve Tampa, Brandon, Riverview, Valrico, FishHawk, Lakeland, and Winter Haven across Tampa Bay and Polk County. Shoots farther away are possible; tell me the location when you inquire so we can discuss travel."],
+] as const;
+---
+<BaseLayout title="Commercial & Brand Photography in Tampa Bay | Sudo Create" {description} ogImage="/case-study-media/evo-social.jpg" breadcrumbName="Commercial & Brand Photography" structuredData={[serviceSchema("Commercial & Brand Photography", "/services/brand-photography/", description)]}>
+  <header class="page-hero shell" data-service-view="photography">
+    <h1 class="display">Commercial &amp; brand photography</h1>
+    <p>Photographs that look like your business. For small businesses, culture-driven brands, artists, and venues that want people to see what makes them worth knowing.</p>
+    <p>Based in Plant City, Florida. Serving Tampa Bay and Polk County.</p>
+    <DiscoveryCall placement="brand-photography-hero" service="photography" />
+  </header>
+  <section class="section work-lead">
+    <div class="shell content-grid">
+      <h2 class="display">Show the people and the work.</h2>
+      <div class="project-prose">
+        <p>A shoot can cover portraits, your working environment, the space customers visit, and the details that make your work recognizable. We’ll start with what you need the photographs to do and build a shot list around it.</p>
+        <p>Use the images to introduce your business on your website, make a listing feel like a real place, or give your social posts and campaigns a consistent set of original photographs.</p>
+        <p>You’ll work directly with me, Shawn Papineau, from planning and photographing through the final selection and edit. Share the location, intended uses, and any dates you have in mind when you inquire.</p>
+        <a class="text-link" href={portfolioUrl}>View photography portfolio</a>
+      </div>
+    </div>
+  </section>
+  <section class="section media-section" aria-labelledby="brand-selects">
+    <div class="shell">
+      <h2 class="display section-title" id="brand-selects">A business in its own setting</h2>
+      <div class="media-grid">
+        {selects.map(({ caption, ...image }) => <figure class:list={["project-figure", image.width < image.height && "project-figure-portrait"]}>
+          <ResponsiveStill {...image} sizes="(max-width: 640px) 92vw, (max-width: 1600px) 46vw, 744px" />
+          <figcaption>{caption ?? "Evolutionary Blades · Plant City, Florida. Brand photography by Shawn Papineau."}</figcaption>
+        </figure>)}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="brand-proof">
+    <div class="shell">
+      <h2 class="display section-title" id="brand-proof">Two ways to introduce a business</h2>
+      <ProjectGrid projects={proof} layout="pair" />
+      <div class="project-prose mt-8">
+        <p>For Evolutionary Blades, portraits and photographs of Sonny’s mobile barbershop in Plant City became material for his social channels and website. For Prana Eleven’s Tampa launch, photography worked alongside a property walkthrough and founder interview.</p>
+        <p>“He was able to capture everything needed, plus what I didn't know I needed.” — Wendy T, founder of Prana Eleven</p>
+      </div>
+    </div>
+  </section>
+  <section class="section media-section" aria-labelledby="photo-video-together">
+    <div class="shell">
+      <h2 class="display section-title" id="photo-video-together">Stills and motion, planned together</h2>
+      <div class="media-grid">
+        <ProjectVideo {...proof[1].data.videoSlots[0]} />
+        <div class="project-prose">
+          <p>Prana Eleven’s property walkthrough helps prospective guests see how the Tampa retreat’s spaces connect. Photography and video can answer different questions about the same place.</p>
+          <p><a href="/videos/">Watch more brand video</a> or explore <a href="/services/event-photography-videography/">event photography and videography</a>.</p>
+          <DiscoveryCall placement="brand-combined" service="photography-video" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <ServiceAreas />
+  <FrequentlyAsked heading="Planning your brand shoot" questions={questions} />
+  <InquirySection heading="Tell me about your shoot." placement="brand-photography-final" service="photography">
+    <p>A location, a rough idea, and where you want to use the photographs are enough to start. We’ll talk through the scope together.</p>
+  </InquirySection>
+</BaseLayout>
