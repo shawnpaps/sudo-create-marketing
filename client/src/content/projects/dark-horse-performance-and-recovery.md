@@ -16,7 +16,7 @@ stack: [Webflow]
 related: [yaleo, evolutionary-blades]
 links:
   - label: View the Florida’s Strongest gallery
-    url: https://galleries.shortboxstudio.com/client/dark-horse-massage/sneakpeek
+    url: https://portfolio.sudocreate.studio/client/dark-horse-massage/sneakpeek
 videoSlots:
   - id: floridas-strongest-2026
     title: Florida’s Strongest 2026 event video

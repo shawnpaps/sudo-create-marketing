@@ -23,7 +23,7 @@ socialImage: /case-study-media/evo-social.jpg
 liveURL: https://www.evolutionaryblades.com/
 links:
   - label: View the Plant City shoot
-    url: https://galleries.shortboxstudio.com/client/evolutionary-blades-plant-city-shoot/sneakpeek
+    url: https://portfolio.sudocreate.studio/client/evolutionary-blades-plant-city-shoot/sneakpeek
 related: [prana-eleven, h2o-pros]
 gallery:
   - src: /case-study-media/evo-van-1100.webp

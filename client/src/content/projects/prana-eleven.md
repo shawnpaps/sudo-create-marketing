@@ -17,7 +17,7 @@ service: photography-video
 related: [evolutionary-blades, yaleo]
 links:
   - label: View the Prana Eleven gallery
-    url: https://galleries.shortboxstudio.com/client/prana-eleven/gallery
+    url: https://portfolio.sudocreate.studio/client/prana-eleven/gallery
   - label: See the Peerspace listing
     url: https://www.peerspace.com/pages/listings/6a46f61bae805039aa972f59
 videoSlots:
