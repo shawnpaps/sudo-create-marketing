@@ -8,16 +8,17 @@ interface Props {
   service?: ServiceCategory;
   project?: string;
   inquiryType?: ProjectType;
+  orange?: boolean;
 }
 
-const { heading, placement, service, project, inquiryType } = Astro.props;
+const { heading, placement, service, project, inquiryType, orange = false } = Astro.props;
 ---
-<section class="section inquiry-section">
+<section class:list={["section", orange ? "inquiry-orange" : "band"]}>
   <div class="shell content-grid">
     <h2 class="display">{heading}</h2>
     <div>
       <slot />
-      <DiscoveryCall placement={placement} service={service} project={project} inquiryType={inquiryType} />
+      <DiscoveryCall placement={placement} service={service} project={project} inquiryType={inquiryType} onOrange={orange} />
     </div>
   </div>
 </section>

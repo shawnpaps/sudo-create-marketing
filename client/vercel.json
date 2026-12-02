@@ -1,16 +1,130 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "sudocreate.studio" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "sudocreate.studio"
+        }
+      ],
       "destination": "https://www.sudocreate.studio/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/website-design-development",
+      "destination": "/services/website-design-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-web-app-development",
+      "destination": "/services/custom-web-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/thanks",
+      "destination": "/thanks/",
+      "permanent": true
+    },
+    {
+      "source": "/videos",
+      "destination": "/videos/",
+      "permanent": true
+    },
+    {
+      "source": "/services/brand-photography",
+      "destination": "/services/brand-photography/",
+      "permanent": true
+    },
+    {
+      "source": "/services/event-photography-videography",
+      "destination": "/services/event-photography-videography/",
+      "permanent": true
+    },
+    {
+      "source": "/work/h2o-pros",
+      "destination": "/work/h2o-pros/",
+      "permanent": true
+    },
+    {
+      "source": "/work/prana-eleven",
+      "destination": "/work/prana-eleven/",
+      "permanent": true
+    },
+    {
+      "source": "/work/evolutionary-blades",
+      "destination": "/work/evolutionary-blades/",
+      "permanent": true
+    },
+    {
+      "source": "/work/adventures-md",
+      "destination": "/work/adventures-md/",
+      "permanent": true
+    },
+    {
+      "source": "/work/tampa-bay-coffee-and-arts-festival",
+      "destination": "/work/tampa-bay-coffee-and-arts-festival/",
+      "permanent": true
+    },
+    {
+      "source": "/work/yaleo",
+      "destination": "/work/yaleo/",
+      "permanent": true
+    },
+    {
+      "source": "/work/keystone-yoga",
+      "destination": "/work/keystone-yoga/",
+      "permanent": true
+    },
+    {
+      "source": "/work/boardstate",
+      "destination": "/work/boardstate/",
+      "permanent": true
+    },
+    {
+      "source": "/work/tourpass",
+      "destination": "/work/tourpass/",
+      "permanent": true
+    },
+    {
+      "source": "/work/dark-horse-performance-and-recovery",
+      "destination": "/work/dark-horse-performance-and-recovery/",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/work/",
       "permanent": true
     },
     {
       "source": "/works/",
       "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
       "permanent": true
     }
   ]

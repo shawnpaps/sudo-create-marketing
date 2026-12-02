@@ -17,15 +17,14 @@ async function fill(page: Page) {
 }
 
 const inquiryCases = [
-  ["service=photography", "photography", "Photography", "photography"],
-  ["service=video", "video", "Video", "video"],
-  ["service=photography-video", "photography-video", "Photography + Video", "photography-video"],
-  ["project_type=photography-video", "photography-video", "Photography + Video", "photography-video"],
-  ["service=websites", "website", "Website", "websites"],
-  ["service=combined", "website-media", "Website + Photo/Video", "combined"],
-  ["project_type=website-redesign", "website", "Website", "websites"],
-  ["service=commerce", "website", "Website", "commerce"],
-  ["project_type=mvp", "other", "Other", "apps"],
+  ["service=websites", "new-website", "New website", "websites"],
+  ["project_type=website-redesign", "website-redesign", "Website redesign", "websites"],
+  ["service=apps", "custom-application", "Custom application", "apps"],
+  ["project_type=mvp", "mvp", "MVP or digital product", "apps"],
+  ["service=commerce", "ecommerce", "E-commerce website", "commerce"],
+  ["service=maintenance", "website-maintenance", "Hosting, maintenance, or ongoing support", "maintenance"],
+  ["project_type=website", "new-website", "New website", "websites"],
+  ["project_type=website-media", "new-website", "New website", "websites"],
 ] as const;
 
 for (const [query, value, label, service] of inquiryCases) {
@@ -44,8 +43,6 @@ for (const [query, value, label, service] of inquiryCases) {
     await page.goto(`/contact/?${query}`);
     await expect(page.getByLabel("Project type")).toHaveValue(value);
     await fill(page);
-    await page.getByLabel("Shoot date").fill("2027-02-14");
-    await page.getByLabel("Shoot location").fill("Private venue test");
     await page.getByRole("button", { name: "Request a discovery call", exact: true }).click();
     await expect.poll(() => payloads.length).toBe(1);
     await expect(page.locator('button[type="submit"]').filter({ hasText: "Sending" })).toBeDisabled();
@@ -58,8 +55,6 @@ for (const [query, value, label, service] of inquiryCases) {
     await expect(page.locator("[data-inquiry-success]")).toBeVisible();
     await expect(page.locator("[data-inquiry-success] h2")).toBeFocused();
     expect(payloads[0].project_type).toBe(label);
-    expect(payloads[0].shoot_date).toBe("2027-02-14");
-    expect(payloads[0].shoot_location).toBe("Private venue test");
     await page.locator("[data-inquiry]").dispatchEvent("submit");
     expect(payloads).toHaveLength(1);
     const events = await page.evaluate(() => (window as any).conversions);
@@ -83,7 +78,7 @@ test("validation, unconfirmed response, network error, and retry", async ({ page
     else if (calls === 2) await route.abort();
     else await route.fulfill({ json: { success: true } });
   });
-  await page.goto("/contact/?service=photography-video&utm_source=local_test");
+  await page.goto("/contact/?service=apps&utm_source=local_test");
   const submit = page.getByRole("button", { name: "Request a discovery call", exact: true });
   await submit.click();
   expect(calls).toBe(0);
@@ -108,10 +103,10 @@ test("unknown prefill stays unselected and switching type changes lead context",
   await page.route("https://formsubmit.co/**", (route) => route.fulfill({ json: { success: true } }));
   await page.goto("/contact/?project_type=untrusted");
   await expect(page.getByLabel("Project type")).toHaveValue("");
-  await page.getByLabel("Project type").selectOption("photography-video");
+  await page.getByLabel("Project type").selectOption("custom-application");
   await fill(page);
   await page.getByRole("button", { name: "Request a discovery call", exact: true }).click();
   await expect(page.locator("[data-inquiry-success]")).toBeVisible();
   const leads = await page.evaluate(() => (window as any).conversions.filter((event: any) => event.event === "project_inquiry_submitted"));
-  expect(leads[0].service_category).toBe("photography-video");
+  expect(leads[0].service_category).toBe("apps");
 });

@@ -6,10 +6,10 @@ interface Props {
   service?: ServiceCategory;
   project?: string;
   inquiryType?: ProjectType;
-  label?: string;
+  onOrange?: boolean;
 }
 
-const { placement, service, project, inquiryType, label = service && ["photography", "video", "photography-video"].includes(service) ? "Tell me about your shoot" : discoveryCall.label } = Astro.props;
+const { placement, service, project, inquiryType, onOrange } = Astro.props;
 const params = new URLSearchParams();
 if (service) params.set("service", service);
 if (inquiryType) params.set("project_type", inquiryType);
@@ -18,10 +18,9 @@ const href = params.size ? `${discoveryCall.path}?${params}` : discoveryCall.pat
 <a
   href={href}
   referrerpolicy="origin"
-  class="button button-primary"
-  aria-current={placement === "navigation" && Astro.url.pathname === discoveryCall.path ? "page" : undefined}
+  class:list={["button", "button-primary", onOrange && "button-on-orange"]}
   data-discovery-call
   data-placement={placement}
   data-service={service}
   data-project={project}
->{label}</a>
+>{discoveryCall.label}</a>

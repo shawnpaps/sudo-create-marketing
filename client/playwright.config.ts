@@ -9,7 +9,7 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync("node_modules/.cache/ms-
 
 export default defineConfig({
   testDir: "./tests",
-  outputDir: join(tmpdir(), "sudo-create-photography-seo", "results"),
+  outputDir: join(tmpdir(), "sudo-create-software-seo", "results"),
   workers: 2,
   use: { baseURL: "http://127.0.0.1:4322", browserName: "chromium", trace: "retain-on-failure" },
   webServer: {

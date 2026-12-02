@@ -10,7 +10,12 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !["/thanks", "/works"].includes(new URL(page).pathname.replace(/\/$/, "")),
+      filter: (page) => ![
+        "/thanks", "/works", "/videos",
+        "/services/brand-photography", "/services/event-photography-videography",
+        "/work/evolutionary-blades", "/work/prana-eleven", "/work/yaleo",
+        "/work/dark-horse-performance-and-recovery", "/work/tampa-bay-coffee-and-arts-festival",
+      ].includes(new URL(page).pathname.replace(/\/$/, "")),
       customSitemaps: ["https://www.sudocreate.studio/sitemap-images.xml"],
     }),
   ],

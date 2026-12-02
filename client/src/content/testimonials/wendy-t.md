@@ -5,7 +5,7 @@ company: Prana Eleven
 rating: 5
 source: Google
 sourceUrl: https://www.google.com/maps?cid=15423602874166342156
-featured: true
+featured: false
 sortOrder: 1
 excerpt: I needed both photography and a storyline video for my website and platforms.
 ---

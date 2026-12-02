@@ -1,5 +1,7 @@
 # Photography and local search release
 
+Historical handoff. The active positioning and launch notes are in [the software restoration handoff](software-restoration-seo.md).
+
 Review branch: `seo/photography-local-search`. This release starts from the redesigned `main` checkout. Production deployment, DNS, Search Console, Google Business Profile, Mux account changes, and analytics account changes are left for launch. No live inquiries were submitted.
 
 ## Positioning and routes

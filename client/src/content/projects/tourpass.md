@@ -9,8 +9,8 @@ introduction:
   - The music industry is built on relationships, from the artists on stage to the engineers, producers, promoters, and managers working behind the scenes.
   - Tourpass gives those connections a place to happen. Sudo Create drew on firsthand experience in music to design and build a dedicated professional network.
 projectType: Full-stack web app
-featured: false
-order: 80
+featured: true
+order: 2
 service: apps
 cover: /case-study-media/tourpass-home-1440.webp
 coverSmall: /case-study-media/tourpass-home-720.webp
@@ -57,6 +57,8 @@ A profile on Tourpass is meant to tell someone what you do, where you work, and 
 A network has to make sense to people who come to it for different reasons. We used familiar patterns for profiles and search, then shaped the information around the roles and locations that matter in music. The goal was to give people enough context to start a useful conversation.
 
 ## Behind the build.
+
+Tourpass is a Sudo Create studio product. Shawn’s role spans product strategy, UX and UI design, full-stack development, and application architecture, shaped by firsthand music-industry experience.
 
 Tourpass is a full-stack web application built with React, Vite, and Convex. The application brings together authentication, structured professional profiles, and search. The separate public site explains the product and gives people a way into the beta.
 

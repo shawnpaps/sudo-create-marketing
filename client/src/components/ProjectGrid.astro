@@ -4,28 +4,26 @@ import ProjectImage from "./ProjectImage.astro";
 
 interface Props {
   projects: CollectionEntry<"projects">[];
-  layout?: "featured" | "compact" | "pair";
+  headingLevel?: "h2" | "h3";
   related?: boolean;
 }
 
-const { projects, layout = "compact", related = false } = Astro.props;
+const { projects, headingLevel: Heading = "h3", related = false } = Astro.props;
 ---
-<div class:list={["project-grid", `project-grid-${layout}`]}>
-  {projects.map((project, index) => {
-    const { title, cover, projectType } = project.data;
-    const feature = layout === "featured" && index === 0;
-    const sizes = feature ? "(max-width: 1600px) 94vw, 1504px"
-      : layout === "pair" ? "(max-width: 640px) 92vw, (max-width: 1600px) 46vw, 736px"
-      : "(max-width: 640px) 92vw, (max-width: 950px) 46vw, (max-width: 1600px) 31vw, 485px";
-    return (
-      <article class:list={["project-card", feature && "project-feature", !cover && "project-text-card"]} data-project={project.id}>
-        <a class="project-tile" href={`/work/${project.id}/`} data-related-project={related ? project.id : undefined}>
-          {cover && <div class="project-visual"><ProjectImage project={project} sizes={sizes} decorative /></div>}
-          <h3 class:list={[cover ? "tile-title" : "project-visual text-art"]}>{title}</h3>
-          <p class="tile-scope">{projectType}</p>
-          <span class="tile-arrow" aria-hidden="true">↗</span>
+<div class="project-grid">
+  {projects.map((project) => (
+    <article class="project-card">
+      <a href={`/work/${project.id}/`} data-related-project={related ? project.id : undefined} class:list={["project-visual", project.data.coverSmall && "project-screenshot"]} aria-label={`View the ${project.data.title} case study`}>
+        <ProjectImage project={project} />
+      </a>
+      <div class="project-body">
+        <Heading><a href={`/work/${project.id}/`} data-related-project={related ? project.id : undefined}>{project.data.title}</a></Heading>
+        <p class="project-meta">{project.data.classification} · {project.data.projectType}</p>
+        <p class="muted">{project.data.summary}</p>
+        <a class="project-link text-link" href={`/work/${project.id}/`} data-related-project={related ? project.id : undefined}>
+          View case study<span class="sr-only"> for {project.data.title}</span>
         </a>
-      </article>
-    );
-  })}
+      </div>
+    </article>
+  ))}
 </div>

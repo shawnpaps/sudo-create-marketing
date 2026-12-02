@@ -32,3 +32,10 @@ if (playerUrl) {
     {!playerUrl && <span>Video coming soon</span>}
   </figcaption>
 </figure>
+
+<style>
+  .project-video-media { position: relative; width: 100%; overflow: hidden; background: var(--color-charcoal); }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .75rem; font-weight: 700; }
+  figcaption span + span { font-weight: 400; color: var(--text-secondary); }
+</style>

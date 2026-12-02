@@ -1,5 +1,7 @@
 # Sudo Create portfolio redesign
 
+Historical handoff. The current site restores the November 26 software design; see [the active restoration handoff](software-restoration-seo.md).
+
 Review branch `redesign/sudo-create-portfolio` starts from `main` at `24d625d`.
 
 ## Routes

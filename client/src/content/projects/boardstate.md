@@ -9,8 +9,8 @@ introduction:
   - The best part of tabletop gaming is the people sitting around the table.
   - "Boardstate is a digital companion for Magic: The Gathering players, designed to support Commander games and draft nights while keeping the focus on the game."
 projectType: Companion app
-featured: false
-order: 90
+featured: true
+order: 4
 service: apps
 cover: /case-study-media/boardstate-home-900.webp
 coverSmall: /case-study-media/boardstate-home-720.webp
@@ -67,6 +67,8 @@ Use visual choices that help people understand the shared state and act quickly.
 Support the game happening around the table. Give players a reason to put the device down when they’re done.
 
 ## What we built.
+
+Boardstate is a browser-based Sudo Create studio product. Shawn handled product strategy, UX and UI design, application development, and interaction design for the tabletop setting.
 
 - A digital companion for Commander gameplay.
 - Code-based game entry and controls for setting up the table.

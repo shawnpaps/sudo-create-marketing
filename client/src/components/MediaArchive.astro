@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { portfolioUrl } from "../lib/site";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<BaseLayout title={`${title} | Sudo Create`} {description} noIndex>
+  <header class="page-hero"><div class="shell">
+    <h1 class="display">{title}</h1>
+    <p>Sudo Create now focuses on web design, web development, and custom applications. Shawn’s earlier photography and video work remains available in the portfolio and project archive.</p>
+    <div class="inline-actions">
+      <a class="button button-primary" href={portfolioUrl}>View photography portfolio</a>
+      <a class="text-link" href="/videos/">View the video archive</a>
+    </div>
+  </div></header>
+  <section class="section"><div class="shell content-grid">
+    <h2 class="display">Looking for a website or application?</h2>
+    <div><p>Work directly with Shawn Papineau on the design and build.</p><a class="text-link" href="/services/">Explore software services</a></div>
+  </div></section>
+</BaseLayout>
