@@ -2,13 +2,13 @@
 title: Tampa Bay Coffee & Arts Festival
 headline: Bringing the festival back in film
 classification: Client project
+archived: true
+featured: false
 industry: Festivals and culture
 services: [Event video, Promotional films]
 summary: Recap promos from the Tampa Bay Coffee & Arts Festival in 2025 and 2026, plus a film about coffee and art.
 projectType: Event video
-featured: true
 order: 25
-service: video
 role: Filming and editing by Shawn Papineau
 serviceLinks:
   - label: Event Photography & Videography

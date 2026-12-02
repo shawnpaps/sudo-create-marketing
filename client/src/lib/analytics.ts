@@ -30,7 +30,7 @@ const campaignKey = "sudo-campaign";
 const discoveryKey = "sudo-discovery-entry";
 const campaignFields = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 type Campaign = Partial<Record<(typeof campaignFields)[number] | "referral_origin", string>>;
-const pathPattern = /^\/(?:work(?:\/[a-z0-9-]+)?|services(?:\/[a-z0-9-]+)?|videos(?:\/[a-z0-9-]+)?|about|contact|thanks)?\/?$/;
+const pathPattern = /^\/(?:work(?:\/[a-z0-9-]+)?|services(?:\/(?:website-design-development|custom-web-app-development))?|about|contact|thanks)?\/?$/;
 const sourcePattern = /^[a-z0-9][a-z0-9_-]{0,79}$/i;
 
 type VendorCommand = (...args: unknown[]) => void;

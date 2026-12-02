@@ -1,48 +1,45 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DiscoveryCall from "../components/DiscoveryCall.astro";
-import FrequentlyAsked from "../components/FrequentlyAsked.astro";
-import InquirySection from "../components/InquirySection.astro";
 import ServiceAreas from "../components/ServiceAreas.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
-import { getPortfolioProjects } from "../lib/portfolio";
+import ClientQuote from "../components/ClientQuote.astro";
+import DiscoveryCall from "../components/DiscoveryCall.astro";
 import { services } from "../lib/services";
-
-const projects = await getPortfolioProjects();
-const questions = [
-  ["Can I book photography and video together?", "Yes. Book photography, video, or combined media coverage. For Prana Eleven’s Tampa launch, I photographed the property and filmed a walkthrough and founder interview. We’ll scope the formats and deliverables around your project."],
-  ["Can a website be part of the project?", "Yes. Web design can complement a photo or video project, or be booked on its own. Evolutionary Blades started with photography and grew into a website project."],
-  ["How much does a project cost?", "It depends on the scope, including what we’re building or shooting and how you’ll use it. We’ll talk through those details on the discovery call."],
-  ["Where are you based?", "I’m based in Plant City, Florida, serving Tampa Bay and Polk County. For shoots outside the area, we can discuss travel when we scope the project."],
-] as const;
 ---
-<BaseLayout title="Photography & Video Services in Tampa Bay | Sudo Create" description="Commercial photography, event photography and videography, brand video, and web design. Based in Plant City, serving Tampa Bay and Polk County.">
-  <header class="page-hero shell">
-    <h1 class="display">Services</h1>
-    <p>Plan a brand shoot, cover an event, or introduce your business in film. I make photography and video for small businesses, culture-driven brands, venues, event organizers, and artists. Web design can be part of the project, too.</p>
-    <DiscoveryCall placement="services-hero" service="photography-video" />
+
+<BaseLayout title="Web Design, Development & App Services | Sudo Create" description="Work directly with Shawn on Tampa website design, redesigns, custom web apps, and ongoing support. Explore Sudo Create’s services and relevant projects.">
+  <header class="page-hero">
+    <div class="shell">
+      <h1 class="display">Websites, apps, and online stores.</h1>
+      <p>Sudo Create is Shawn Papineau’s web design and development studio, based in Plant City, Florida. Start with a custom website or redesign, build a browser-based application, or talk through ongoing support. I serve Tampa Bay and Polk County and work remotely with clients across the United States.</p>
+      <div class="inline-actions">
+        <a class="text-link" href="/services/website-design-development/">Website design and redesigns</a>
+        <a class="text-link" href="/services/custom-web-app-development/">Custom web applications</a>
+        <a class="text-link" href="#maintenance">Hosting and maintenance</a>
+      </div>
+    </div>
   </header>
-  {services.map((service) => {
-    const project = projects.find(({ id }) => id === service.project);
-    return (
-      <section class="section service-detail" id={service.id} data-service-view={service.id}>
-        <div class="shell content-grid">
-          <div>
-            <h2 class="display">{service.name}</h2>
-            {service.id === "websites" && <span id="apps"></span>}
-            <p>{service.summary}</p>
-            <p class="service-capabilities" id={service.id === "websites" ? "commerce" : undefined}>{service.capabilities}</p>
-            <p class="mt-4"><a class="text-link" href={service.path}>{service.id === "video" ? "Watch the video portfolio" : service.id === "websites" ? "Explore web design" : `Explore ${service.name.toLowerCase()}`}</a></p>
-            <DiscoveryCall placement="service-detail" service={service.id} />
-          </div>
-          {project && <ProjectGrid projects={[project]} layout="pair" />}
+  {services.map((service) => (
+    <section class="section service-detail" id={service.id} data-service-view={service.id}>
+      <div class="shell content-grid">
+        <div>
+          <h2 class="display">{service.headline}</h2>
+          <p class="service-name">{service.name}</p>
         </div>
-      </section>
-    );
-  })}
+        <div>
+          <p class="service-intro">{service.summary}</p>
+          <ul class="list-plain" role="list">{service.capabilities.map((item) => <li>{item}</li>)}</ul>
+          {(service.id === "websites" || service.id === "apps") && <p><a class="text-link" href={service.path}>Explore {service.name.toLowerCase()}</a></p>}
+
+          {service.projects.length > 0 && (
+            <p class="related-work">See the work in {service.projects.map(({ id, name }, index) => (<>
+              {index > 0 && (index === service.projects.length - 1 ? (index > 1 ? ", and " : " and ") : ", ")}<a class="text-link" href={`/work/${id}/`}>{name}</a>
+            </>))}.</p>
+          )}
+          <DiscoveryCall placement="service-detail" service={service.id} />
+          {service.id === "websites" && <ClientQuote id="kristen-m" />}
+        </div>
+      </div>
+    </section>
+  ))}
   <ServiceAreas />
-  <FrequentlyAsked heading="Common questions" questions={questions} />
-  <InquirySection heading="Let’s talk about your project." placement="services-final">
-    <p>Tell Shawn what you’re planning and what you need help with.</p>
-  </InquirySection>
 </BaseLayout>

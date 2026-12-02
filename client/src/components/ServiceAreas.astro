@@ -1,13 +1,13 @@
 ---
-import { locationLine, serviceAreas } from "../lib/site";
+import { localMarkets, locationLine } from "../lib/site";
 ---
 <section class="section" aria-labelledby="service-area-heading">
   <div class="shell content-grid">
-    <h2 class="display" id="service-area-heading">Close to home. Ready to travel.</h2>
-    <div class="project-prose">
+    <h2 class="display" id="service-area-heading">Local roots. Remote collaboration.</h2>
+    <div>
       <p>{locationLine}</p>
-      <p>I work with businesses, venues, event organizers, and artists in {serviceAreas.slice(0, -1).join(", ")}, and {serviceAreas.at(-1)}. Tell me where you’re planning your shoot so we can discuss coverage and travel.</p>
-      <p>Projects can take me farther afield, too. For <a href="/work/yaleo/">Yaleo’s show in Layton, Utah</a>, I traveled with the band to photograph and film its first out-of-state performance.</p>
+      <p>I work with businesses in {localMarkets.slice(0, -1).join(", ")}, and {localMarkets.at(-1)}. Websites and applications can also be planned, reviewed, and built remotely.</p>
+      <p>You’ll work directly with me, Shawn Papineau, from the first conversation through launch.</p>
     </div>
   </div>
 </section>

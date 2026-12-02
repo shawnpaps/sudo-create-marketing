@@ -6,6 +6,6 @@ import config from "../astro.config.mjs";
 // Isolate the mock-enabled build from dist and any pre-existing test artifacts.
 export default defineConfig({
   ...config,
-  outDir: join(tmpdir(), "sudo-create-photography-seo", "dist"),
-  cacheDir: join(tmpdir(), "sudo-create-photography-seo", "astro"),
+  outDir: join(tmpdir(), "sudo-create-software-seo", "dist"),
+  cacheDir: join(tmpdir(), "sudo-create-software-seo", "astro"),
 });

@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#111211"/>
-  <path d="M84 110h1032" stroke="#ff6908" stroke-width="4"/>
-  <g fill="#f7f5ef" font-family="Helvetica, Arial, sans-serif" font-weight="bold">
-    <text x="84" y="278" font-size="92" letter-spacing="-4">Websites, photography,</text>
-    <text x="84" y="378" font-size="92" letter-spacing="-4">and video.</text>
-    <text x="84" y="521" font-size="30">Sudo Create</text>
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <path d="M67 69h1066v492H67z" fill="none" stroke="#111211" stroke-width="4"/>
+  <path d="M67 493h1066v68H67z" fill="#ff6908" stroke="#111211" stroke-width="4"/>
+  <g fill="#111211" font-family="Helvetica, Arial, sans-serif" font-weight="bold">
+    <text x="115" y="313" font-size="83" letter-spacing="-4">Better websites.</text>
+    <text x="115" y="406" font-size="83" letter-spacing="-4">Smarter apps.</text>
+    <text x="115" y="535" font-size="25">Sudo Create</text>
   </g>
 </svg>

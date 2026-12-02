@@ -5,7 +5,7 @@ company: null
 rating: 5
 source: Google
 sourceUrl: https://www.google.com/maps?cid=15423602874166342156
-featured: true
+featured: false
 sortOrder: 2
 excerpt: A master, when it comes to making your brand stand out.
 ---

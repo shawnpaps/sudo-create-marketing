@@ -1,6 +1,6 @@
 # Sudo Create
 
-Sudo Create is Shawn Papineau’s visual media studio, based in Plant City, Florida. The studio makes commercial and brand photography, event photography and video, brand films, and live music coverage across Tampa Bay and Polk County. Web design can complement a media project.
+Sudo Create is Shawn Papineau’s independent web design, web development, and custom application studio. Based in Plant City, Florida, the studio serves Tampa Bay and Polk County and works remotely with clients across the United States.
 
 This repository contains the public Astro site in `client/`. Project case studies live alongside the code as Markdown content and are validated by an Astro content collection.
 
@@ -20,7 +20,7 @@ The site runs at `http://localhost:4321`.
 
 1. When you have approved media, add it to `client/public/case-study-media/` with responsive sizes and descriptive alt text.
 2. Create a Markdown file in `client/src/content/projects/`.
-3. Fill in the validated frontmatter and write the case study below it. Use `classification` for client work or studio products, `featured` to select client projects for the homepage, and `draft: true` to exclude a record from the public site. Set `service` when the case maps to an inquiry category. The optional `coverSmall` field supplies a 720w version of the cover. Use `socialImage` for an approved project-specific sharing image. [Portfolio handoff](docs/portfolio-redesign-handoff.md)
+3. Fill in the validated frontmatter and write the case study below it. Use `classification` for client work or studio products, `featured` to select projects for the homepage, and `archived: true` for a historical project that should remain reachable but stay out of Work, homepage proof, related-project lists, and sitemaps. Archived pages are noindex. Set `service` when the case maps to an inquiry category. The optional `coverSmall` field supplies a 720w version of the cover. Use `socialImage` for an approved project-specific sharing image. [Software restoration handoff](docs/software-restoration-seo.md)
 
 The homepage and work index are generated from the collection automatically. The project filename becomes its URL: `boardstate.md` becomes `/work/boardstate/`.
 
@@ -35,7 +35,7 @@ Create one Vercel project from this repository.
 
 ## Before production deploy
 
-See the [photography and local search handoff](docs/photography-local-search-handoff.md) for this release’s routes, verification, known media gaps, and launch checklist.
+See the [software restoration and SEO handoff](docs/software-restoration-seo.md) for the November 26 design baseline, current service pages, verification, archive handling, and launch checklist.
 
 1. Confirm the case-study pages, project links, and any outstanding media approvals.
 2. Run an approved FormSubmit submission with the intended destination and confirm the email arrives from that environment. Activate the destination if FormSubmit requires it.

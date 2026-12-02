@@ -2,6 +2,8 @@
 title: Evolutionary Blades
 headline: Photographing a mobile barbershop in Plant City
 classification: Client project
+archived: true
+featured: false
 role: Brand photography; website design, development, and management
 shootLocation: Plant City, Florida
 serviceLinks:
@@ -11,9 +13,7 @@ industry: Barbering
 services: [Photography, Website design and development, Website management, Local search]
 summary: Original photography and a website for a Plant City barber who brings the shop to his customers.
 projectType: Brand photography & web design
-featured: true
 order: 20
-service: combined
 cover: /case-study-media/evo-cover-1440.webp
 coverSmall: /case-study-media/evo-cover-720.webp
 coverWidth: 1440

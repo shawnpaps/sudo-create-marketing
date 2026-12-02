@@ -20,9 +20,9 @@ test("indexable HTML, metadata, schema, internal links, and sitemap agree", asyn
   expect(sitemapUrls).toContain(`${canonicalHost}/sitemap-images.xml`);
   const urls = locs(await (await request.get("/sitemap-0.xml")).text());
   expect(urls).toEqual(expect.arrayContaining([
-    `${canonicalHost}/services/brand-photography/`,
-    `${canonicalHost}/services/event-photography-videography/`,
-    `${canonicalHost}/work/tampa-bay-coffee-and-arts-festival/`,
+    `${canonicalHost}/services/website-design-development/`,
+    `${canonicalHost}/services/custom-web-app-development/`,
+    `${canonicalHost}/work/h2o-pros/`,
   ]));
   expect(urls.some((url) => /\/(thanks|works)\//.test(url))).toBe(false);
   const titles = new Set<string>();
@@ -49,10 +49,10 @@ test("indexable HTML, metadata, schema, internal links, and sitemap agree", asyn
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
     await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute("content", description!);
     const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())["@graph"];
-    const business = graph.filter((entry: Record<string, unknown>) => entry["@type"] === "ProfessionalService");
+    const business = graph.filter((entry: Record<string, unknown>) => entry["@type"] === "Organization");
     expect(business).toHaveLength(1);
     expect(business[0]["@id"]).toBe(`${canonicalHost}/#business`);
-    expect(business[0].address.addressLocality).toBe("Plant City");
+    expect(business[0].location.address.addressLocality).toBe("Plant City");
     expect(graph.find((entry: Record<string, unknown>) => entry["@type"] === "Person")["@id"]).toBe(business[0].founder["@id"]);
     if (path.startsWith("/services/" ) && path !== "/services/") {
       expect(graph.find((entry: Record<string, unknown>) => entry["@type"] === "Service").url).toBe(url);
@@ -83,38 +83,53 @@ test("indexable HTML, metadata, schema, internal links, and sitemap agree", asyn
   expect(robots).toContain(`Sitemap: ${canonicalHost}/sitemap-index.xml`);
   expect(robots).not.toContain("Disallow:");
   const llms = await (await request.get("/llms.txt")).text();
-  expect(llms).toContain("https://portfolio.sudocreate.studio/");
+  expect(llms).toContain("https://www.sudocreate.studio/services/custom-web-app-development/");
+  expect(llms).not.toContain("Photography");
   for (const match of llms.matchAll(/\]\((https:\/\/www\.sudocreate\.studio[^)]+)\)/g)) {
     expect((await request.get(new URL(match[1]).pathname, { maxRedirects: 0 })).status()).toBe(200);
   }
   const imageMap = await (await request.get("/sitemap-images.xml")).text();
   expect(imageMap).toContain("xmlns:image=");
-  expect(imageMap).toContain("evo-van-1100.webp");
+  expect(imageMap).toContain("h2o-service.webp");
   for (const match of imageMap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
     expect((await request.get(new URL(match[1]).pathname)).status()).toBe(200);
   }
   await context.close();
 });
 
-test("photography-first paths, proof, and preserved anchors", async ({ page }) => {
+test("restored technology positioning, proof, and preserved service anchors", async ({ page }) => {
   await isolate(page);
   await page.goto("/");
-  await expect(page).toHaveTitle("Tampa Bay Commercial Photography & Video | Sudo Create");
-  await expect(page.locator("h1")).toHaveText(/Visual\s+media\s+marketing for\s+small businesses\./);
-  await expect(page.locator(".hero-message > p")).toContainText("Based in Plant City");
-  await expect(page.locator(".proof-strip")).toContainText("Wendy T");
-  await expect(page.locator(".service-row").first()).toContainText("Commercial & Brand Photography");
-  await expect(page.locator(".service-row").last()).toContainText("Web Design");
-  await expect(page.locator('.nav-row a').filter({ hasText: /^Photography$/ })).toHaveAttribute("href", "/services/brand-photography/");
+  await expect(page).toHaveTitle("Tampa Bay Web Design, Web & App Development | Sudo Create");
+  await expect(page.locator("h1")).toContainText("Better websites.");
+  await expect(page.locator("h1")).toContainText("Smarter apps.");
+  await expect(page.locator(".hero-copy")).toContainText("Plant City");
+  await expect(page.locator(".proof-strip")).toContainText("Kristen M.");
+  await expect(page.locator(".work-ticket svg")).toHaveCount(1);
+  await expect(page.locator(".brand-logo")).toHaveAttribute("src", "/sudo_black.png");
+  await expect(page.locator('a[href="/work/evolutionary-blades/"]')).toHaveCount(0);
+  await expect(page.locator('.nav-links a')).toHaveText(["Work", "Services", "About"]);
   await page.goto("/services/");
-  for (const id of ["photography", "video", "websites", "commerce", "apps", "faq-heading"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  for (const id of ["websites", "apps", "commerce", "maintenance"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
   for (const city of ["Plant City", "Tampa", "Brandon", "Riverview", "Valrico", "FishHawk", "Lakeland", "Winter Haven"]) await expect(page.locator("#service-area-heading").locator("..")).toContainText(city);
-  await page.goto("/services/brand-photography/");
-  await expect(page.locator(".project-figure img")).toHaveCount(3);
-  await expect(page.locator('.project-figure figcaption').first()).toContainText("Plant City");
-  await page.goto("/work/yaleo/");
-  await expect(page.locator(".case-facts")).toContainText("Layton, Utah");
-  await expect(page.locator('a[href*="yaleo-live-in-layton-utah"]')).toHaveCount(1);
+  await page.goto("/work/");
+  await expect(page.locator(".project-card")).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "Tourpass", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your Friendly H2O Pros", exact: true })).toBeVisible();
+});
+
+const archivePaths = ["/videos/", "/services/brand-photography/", "/services/event-photography-videography/", "/work/evolutionary-blades/", "/work/prana-eleven/", "/work/yaleo/", "/work/dark-horse-performance-and-recovery/", "/work/tampa-bay-coffee-and-arts-festival/"];
+test("media URLs remain working noindex archives outside discovery", async ({ page, request }) => {
+  await isolate(page);
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  for (const path of archivePaths) {
+    expect(sitemap).not.toContain(`${canonicalHost}${path}`);
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${canonicalHost}${path}`);
+    await expect(page.locator('a[href^="https://portfolio.sudocreate.studio/"]').first()).toBeVisible();
+    await expect(page.locator('[data-discovery-call][data-placement="case-study"]')).toHaveCount(0);
+  }
 });
 
 for (const width of [360, 390, 768, 1440]) {
@@ -127,7 +142,7 @@ for (const width of [360, 390, 768, 1440]) {
         for (const entry of list.getEntries()) if (!(entry as any).hadRecentInput) (window as any).layoutShifts.push((entry as any).value);
       }).observe({ type: "layout-shift", buffered: true });
     });
-    for (const path of ["/", "/services/", "/services/brand-photography/", "/services/event-photography-videography/", "/contact/", "/videos/", "/work/prana-eleven/"]) {
+    for (const path of ["/", "/services/", "/services/website-design-development/", "/services/custom-web-app-development/", "/contact/", "/work/", "/work/h2o-pros/"]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
@@ -138,14 +153,19 @@ for (const width of [360, 390, 768, 1440]) {
         const iframeBox = await frame.locator("iframe").boundingBox();
         expect(iframeBox!.height).toBeCloseTo(box!.height, 0);
       }
-      if (width === 390 || width === 1440) await page.screenshot({ path: join(tmpdir(), "sudo-create-photography-seo", `${width}-${path === "/" ? "home" : path.split("/").filter(Boolean).join("-")}.png`), fullPage: true });
+      if (width === 390 || width === 1440) {
+        // Load the images a visitor would reveal while scrolling before visual QA.
+        for (const img of await page.locator("img").all()) {
+          await img.scrollIntoViewIfNeeded();
+          await expect.poll(() => img.evaluate((node) => (node as HTMLImageElement).complete && (node as HTMLImageElement).naturalWidth > 0)).toBe(true);
+        }
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.screenshot({ path: join(tmpdir(), "sudo-create-software-seo", `${width}-${path === "/" ? "home" : path.split("/").filter(Boolean).join("-")}.png`), fullPage: true });
+      }
     }
     if (width < 760) {
       await page.goto("/");
-      await page.getByRole("button", { name: "Menu", exact: true }).click();
-      await expect(page.getByRole("dialog")).toBeVisible();
-      await page.getByRole("dialog").getByRole("link", { name: "Photography", exact: true }).click();
-      await expect(page).toHaveURL(/\/services\/brand-photography\/$/);
+      await expect(page.locator('.nav-links a').filter({ hasText: /^Services$/ })).toBeVisible();
     }
   });
 }
@@ -154,34 +174,29 @@ test("no-JavaScript navigation and form remain available", async ({ browser }) =
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage(); await isolate(page);
   await page.goto("/contact/");
-  await expect(page.locator('.nav-row a').filter({ hasText: /^Photography$/ })).toBeVisible();
+  await expect(page.locator('.nav-row a').filter({ hasText: /^Services$/ })).toBeVisible();
   await expect(page.locator("form[data-inquiry]")).toHaveAttribute("method", "POST");
   await expect(page.locator("form[data-inquiry]")).toHaveAttribute("action", "https://formsubmit.co/00000000000000000000000000000000");
   await context.close();
 });
 
-test("featured Google reviews lead with media and expand on mobile", async ({ page }) => {
+test("website testimonials and native mobile expansion are restored", async ({ page }) => {
   await isolate(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const rows = page.locator(".reference-row");
-  await expect(rows.locator("h3")).toHaveText(["Wendy T.", "Sonny N.", "Drayton S.", "Jeremy C.", "Adriana S."]);
-  await expect(page.locator("#reviewer-austin-d")).toHaveCount(0);
-  await expect(page.locator("#reviewer-kristen-m")).toHaveCount(0);
+  const rows = page.locator(".reference-slip");
+  await expect(rows.locator("h3")).toHaveText(["Austin D.", "Kristen M.", "Adriana S."]);
+  await expect(page.locator("#reviewer-wendy-t")).toHaveCount(0);
   const first = rows.first();
-  await expect(first.locator(".reference-excerpt")).toHaveText("“I needed both photography and a storyline video for my website and platforms.”");
-  await expect(first.locator(".reference-mobile blockquote")).toBeHidden();
   await first.locator("summary").click();
   await expect(first.locator(".reference-mobile blockquote")).toBeVisible();
-  await expect(first.locator(".reference-mobile blockquote")).toContainText("Shawn's creative touch and video/photography knowledge made the whole experience a pleasure!");
-  await first.locator("summary").click();
-  await expect(first.locator(".reference-mobile blockquote")).toBeHidden();
-  await expect(first.getByRole("link", { name: "Google review", exact: true })).toHaveAttribute("href", "https://www.google.com/maps?cid=15423602874166342156");
 });
 
 test("deployment redirects retain canonical convention without asset rewrites", async () => {
   const config = JSON.parse(await readFile("vercel.json", "utf8"));
-  expect(config.trailingSlash).toBe(true);
+  expect(config.trailingSlash).toBeUndefined();
+  for (const path of ["/services/website-design-development", "/services/custom-web-app-development", "/contact"]) expect(config.redirects).toContainEqual({ source: path, destination: `${path}/`, permanent: true });
+  expect(config.redirects.filter((rule: any) => !rule.has).some((rule: any) => rule.source.startsWith("/api") || rule.source.startsWith("/_astro"))).toBe(false);
   expect(config.redirects).toContainEqual({ source: "/works/", destination: "/work/", permanent: true });
   const hostRule = config.redirects.find((rule: any) => rule.has);
   expect(hostRule.has).toEqual([{ type: "host", value: "sudocreate.studio" }]);
