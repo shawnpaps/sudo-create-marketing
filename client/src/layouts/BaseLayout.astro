@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import bodyFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
@@ -110,5 +111,6 @@ const graph = {
       import { initializeTracking } from "../lib/analytics";
       initializeTracking();
     </script>
+    <Analytics />
   </body>
 </html>
